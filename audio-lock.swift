@@ -180,7 +180,12 @@ func turnOff() {
 }
 
 func turnOn(_ choice: Choice) {
-    guard let program = Bundle.main.executablePath else { fail("Could not find the audio-lock program") }
+    guard var program = Bundle.main.executableURL?.resolvingSymlinksInPath().path else {
+        fail("Could not find the audio-lock program")
+    }
+    // Homebrew installs each version in its own folder. This path stays the same after an upgrade.
+    program = program.replacingOccurrences(of: "/Cellar/audio-lock/[^/]+/", with: "/opt/audio-lock/",
+                                           options: .regularExpression)
     turnOff()
     let job: [String: Any] = [
         "Label": label, "ProgramArguments": [program, "run"] + choice.arguments,

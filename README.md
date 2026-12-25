@@ -12,28 +12,25 @@ Bluetooth drops to a low-quality call mode. audio-lock moves your Mac back to an
 
 ## Install
 
-You need macOS 12 or later, and Xcode or Apple's command line tools (`xcode-select --install`).
+With [Homebrew](https://brew.sh), on macOS 12 or later:
 
 ```bash
-git clone https://github.com/smithshelke/audio-lock.git
-cd audio-lock
-swiftc -O audio-lock.swift -o audio-lock
-./audio-lock status
+brew install smithshelke/tap/audio-lock
 ```
 
 ## Use
 
 ```
-./audio-lock status                                 show devices, and what is locked
-./audio-lock on [--mic <name>] [--speaker <name>]   start now, and at every login
-./audio-lock off                                    stop, and no longer start at login
-./audio-lock use [--mic <name>] [--speaker <name>]  switch once, now
+audio-lock status                                 show devices, and what is locked
+audio-lock on [--mic <name>] [--speaker <name>]   start now, and at every login
+audio-lock off                                    stop, and no longer start at login
+audio-lock use [--mic <name>] [--speaker <name>]  switch once, now
 ```
 
 For example, to use the built-in mic and AirPods for sound:
 
 ```bash
-./audio-lock on --mic "MacBook" --speaker "AirPods"
+audio-lock on --mic "MacBook" --speaker "AirPods"
 ```
 
 Part of a name is enough, in upper or lower case. Each `on` replaces the settings from the last one, so give the mic
@@ -58,13 +55,28 @@ free, from the Terminal.
 - An app that already has a device open, or is set to use one by name, can keep it until you restart the call or change
   the device in that app.
 - If two devices have the same name, audio-lock can't tell them apart.
-- If you move this folder, run `on` again.
+- After an upgrade, run `on` again, or log out and back in, to start the new version.
 - It builds for Apple silicon and Intel. So far it has been run on macOS 27 with Apple silicon.
 - Log: `~/Library/Logs/audio-lock.log`
 
 ## Remove it
 
-Run `./audio-lock off`, then delete this folder and the log.
+```bash
+audio-lock off
+brew uninstall audio-lock
+```
+
+## Build it yourself
+
+You need Xcode or Apple's command line tools (`xcode-select --install`).
+
+```bash
+git clone https://github.com/smithshelke/audio-lock.git
+cd audio-lock
+swiftc -O audio-lock.swift -o audio-lock
+```
+
+Then use `./audio-lock` in place of `audio-lock`. If you move the folder, run `./audio-lock on` again.
 
 ## Licence
 
