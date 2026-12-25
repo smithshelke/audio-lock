@@ -16,9 +16,12 @@ Bluetooth drops to a low-quality call mode. Audio Lock moves your Mac back to an
 2. Drag Audio Lock into the Applications folder.
 3. Open it. The first time, macOS says it can't check the app, because it isn't registered with Apple yet. Click Done,
    open System Settings, then Privacy & Security, scroll down and click Open Anyway.
-4. Choose your microphone and speaker. You can close the window: it keeps working, also after a restart.
+4. Choose your microphone and speaker. You can close the window: Audio Lock stays in your menu bar, also after a restart.
 
-To remove it, turn it off in the window, then drag it from Applications to the Trash.
+Click the menu bar icon to change your mic or speaker, turn it off, open the window or quit. Quit stops the lock until you
+open the app or log in again. To hide only the icon, hold Command and drag it off the menu bar. Opening the app brings it back.
+
+To remove it, choose Turn Off and then Quit in the menu, and drag it from Applications to the Trash.
 
 ## Install for the Terminal
 

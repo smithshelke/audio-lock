@@ -140,8 +140,19 @@ func enforce(_ choice: Choice) {
     }
 }
 
+/// macOS starts the lock at login. In the app, the lock then adds the menu bar icon.
+func showIcon() {
+    guard let id = Bundle.main.bundleIdentifier,
+          NSRunningApplication.runningApplications(withBundleIdentifier: id).isEmpty else { return }
+    let quietly = NSWorkspace.OpenConfiguration()
+    quietly.activates = false
+    quietly.arguments = ["icon"]
+    NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: quietly)
+}
+
 func run(_ choice: Choice) -> Never {
     say("Watching audio devices")
+    showIcon()
     enforce(choice)
     for selector in [Kind.mic.selector, Kind.speaker.selector, kAudioHardwarePropertyDevices] {
         var a = address(selector)
@@ -179,17 +190,16 @@ func turnOff() {
     try? FileManager.default.removeItem(at: plistURL)
 }
 
+/// Homebrew installs each version in its own folder. This path stays the same after an upgrade.
+let program = (Bundle.main.executableURL?.resolvingSymlinksInPath().path ?? "").replacingOccurrences(
+    of: "/Cellar/audio-lock/[^/]+/", with: "/opt/audio-lock/", options: .regularExpression)
+
 /// Returns what went wrong, or nil.
 func turnOn(_ choice: Choice) -> String? {
-    guard var program = Bundle.main.executableURL?.resolvingSymlinksInPath().path else {
-        return "Could not find the audio-lock program"
-    }
+    if program.isEmpty { return "Could not find the audio-lock program" }
     if program.contains("/AppTranslocation/") || program.hasPrefix("/Volumes/") {
         return "Move Audio Lock to your Applications folder, then open it again"
     }
-    // Homebrew installs each version in its own folder. This path stays the same after an upgrade.
-    program = program.replacingOccurrences(of: "/Cellar/audio-lock/[^/]+/", with: "/opt/audio-lock/",
-                                           options: .regularExpression)
     turnOff()
     let job: [String: Any] = [
         "Label": label, "ProgramArguments": [program, "run"] + choice.arguments,
@@ -203,10 +213,10 @@ func turnOn(_ choice: Choice) -> String? {
     return launchctl("bootstrap", "gui/\(getuid())", plistURL.path) == 0 ? nil : "macOS refused to start audio-lock"
 }
 
-func savedChoice() -> Choice {
-    let job = NSDictionary(contentsOf: plistURL)?["ProgramArguments"] as? [String]
-    return Choice(Array((job ?? []).dropFirst(2)))
-}
+/// The program and options that macOS starts at login. Empty when the lock is off.
+func savedJob() -> [String] { NSDictionary(contentsOf: plistURL)?["ProgramArguments"] as? [String] ?? [] }
+
+func savedChoice() -> Choice { Choice(Array(savedJob().dropFirst(2))) }
 
 /// The speaker in use, if it is a Bluetooth one in call mode.
 func muffledSpeaker() -> String? {
@@ -225,9 +235,9 @@ func status() {
     if let name = muffledSpeaker() { print("\(name) is in call mode and sounds muffled: an app is using its mic") }
 }
 
-// MARK: App window
+// MARK: Menu bar app
 
-/// Shows and changes the same settings as the commands. The lock runs on its own, so the window can be closed.
+/// Shows and changes the same settings as the commands. The lock itself runs on its own.
 final class Settings: ObservableObject {
     @Published var on = false
     @Published var choice = Choice([])
@@ -290,7 +300,7 @@ struct SettingsView: View {
                 note("\(name) sounds muffled because an app is using its mic. End the call and start it again.")
             }
             note(settings.on
-                ? "Your Mac stays on these, even after a restart. You can close this window."
+                ? "Your Mac stays on these, even after a restart. You can close this window: Audio Lock stays in the menu bar."
                 : "Choose a microphone or speaker, and your Mac will stay on it.")
         }
         .padding(24)
@@ -329,27 +339,103 @@ struct SettingsView: View {
     }
 }
 
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class Item: NSMenuItem {
+    let run: () -> Void
+
+    init(_ title: String, checked: Bool = false, key: String = "", run: @escaping () -> Void) {
+        self.run = run
+        super.init(title: title, action: #selector(go), keyEquivalent: key)
+        target = self
+        state = checked ? .on : .off
+    }
+
+    required init(coder: NSCoder) { fatalError("not used") }
+
+    @objc func go() { run() }
+}
+
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
+    let settings = Settings()
+    let icon = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+    var watching: Any?
     var window: NSWindow?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        let bar = NSMenu(), item = NSMenuItem(), menu = NSMenu()
-        menu.addItem(withTitle: "Close Window", action: #selector(NSWindow.performClose), keyEquivalent: "w")
-        menu.addItem(withTitle: "Quit Audio Lock", action: #selector(NSApplication.terminate), keyEquivalent: "q")
-        item.submenu = menu
+        icon.behavior = .removalAllowed  // Command-drag takes it off the menu bar, opening the app brings it back
+        icon.button?.image = NSImage(systemSymbolName: "waveform.path.ecg", accessibilityDescription: "Audio Lock")
+        watching = settings.$on.sink { [weak self] on in self?.icon.button?.appearsDisabled = !on }
+        let menu = NSMenu()
+        menu.delegate = self
+        icon.menu = menu
+
+        // Shortcuts for the window.
+        let bar = NSMenu(), item = NSMenuItem(), keys = NSMenu()
+        keys.addItem(withTitle: "Close Window", action: #selector(NSWindow.performClose), keyEquivalent: "w")
+        keys.addItem(withTitle: "Quit Audio Lock", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        item.submenu = keys
         bar.addItem(item)
         NSApp.mainMenu = bar
 
-        let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(settings: Settings())))
-        window.title = "Audio Lock"
-        window.styleMask = [.titled, .closable, .miniaturizable]
-        window.center()
-        window.makeKeyAndOrderFront(nil)
-        self.window = window
-        NSApp.activate(ignoringOtherApps: true)
+        // Start a saved lock again after Quit, or from here if another copy started it.
+        if let saved = savedJob().first, !settings.on || saved != program { settings.apply(savedChoice()) }
+        if arguments.isEmpty || settings.problem != nil { openWindow() }
     }
 
-    func applicationShouldTerminateAfterLastWindowClosed(_ app: NSApplication) -> Bool { true }
+    func applicationShouldHandleReopen(_ app: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        icon.isVisible = true
+        openWindow()
+        return false
+    }
+
+    /// Quit stops the lock too. It keeps the choices, for the next time the app opens or you log in.
+    func applicationWillTerminate(_ notification: Notification) {
+        if savedJob().first == program { launchctl("bootout", "gui/\(getuid())/\(label)") }
+    }
+
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        settings.refresh()
+        menu.removeAllItems()
+        menu.addItem(withTitle: settings.on ? "Audio Lock is on" : "Audio Lock is off", action: nil, keyEquivalent: "")
+        menu.addItem(Item(settings.on ? "Turn Off" : "Turn On") { [self] in settings.set(on: !settings.on); showProblem() })
+        if let name = settings.muffled {
+            menu.addItem(withTitle: "\(name) sounds muffled: an app is using its mic", action: nil, keyEquivalent: "")
+        }
+        list(menu, "Microphone", settings.mics, free: "Any, except Bluetooth", \.mic)
+        list(menu, "Speaker", settings.speakers, free: "Any", \.speaker)
+        menu.addItem(.separator())
+        menu.addItem(Item("Open Window") { [self] in openWindow() })
+        menu.addItem(Item("Quit Audio Lock", key: "q") { NSApp.terminate(nil) })
+    }
+
+    func list(_ menu: NSMenu, _ title: String, _ names: [String], free: String, _ path: WritableKeyPath<Choice, String?>) {
+        menu.addItem(.separator())
+        menu.addItem(withTitle: title, action: nil, keyEquivalent: "")
+        for name in [nil] + names.map(Optional.some) {
+            let checked = settings.on && settings.choice[keyPath: path] == name
+            menu.addItem(Item(name ?? free, checked: checked) { [self] in
+                var new = settings.choice
+                new[keyPath: path] = name
+                settings.apply(new)
+                showProblem()
+            })
+        }
+    }
+
+    func showProblem() { if settings.problem != nil { openWindow() } }
+
+    func openWindow() {
+        if window == nil {
+            let new = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(settings: settings)))
+            new.title = "Audio Lock"
+            new.styleMask = [.titled, .closable, .miniaturizable]
+            new.isReleasedWhenClosed = false
+            new.center()
+            window = new
+        }
+        settings.refresh()
+        window?.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+    }
 }
 
 let usage = """
@@ -362,10 +448,10 @@ let usage = """
 
 let arguments = Array(CommandLine.arguments.dropFirst())
 let options = Array(arguments.dropFirst())
-if arguments.isEmpty, Bundle.main.bundleIdentifier != nil {
+if Bundle.main.bundleIdentifier != nil, arguments.isEmpty || arguments == ["icon"] {
     let delegate = AppDelegate()
     NSApplication.shared.delegate = delegate
-    NSApplication.shared.setActivationPolicy(.regular)
+    NSApplication.shared.setActivationPolicy(.accessory)
     NSApplication.shared.run()
 }
 switch arguments.first ?? "status" {

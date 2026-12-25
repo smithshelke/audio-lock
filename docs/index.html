@@ -19,9 +19,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Audio Lock","operatingSystem":"macOS 12 or later","applicationCategory":"UtilitiesApplication","description":"A free, open source SoundSource alternative for keeping a Mac on the microphone and speaker you choose.","url":"https://smithshelke.github.io/audio-lock/","downloadUrl":"https://github.com/smithshelke/audio-lock/releases/latest/download/Audio-Lock.dmg","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
-<link rel="preload" href="goldman.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: Goldman; src: url(goldman.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 :root {
   color-scheme: light dark;
   --page: #ffffff; --panel: #f4f4f4; --raised: #ffffff; --line: #0000001a;
@@ -39,14 +37,13 @@ body { margin: 0; background: var(--page); color: var(--text); font: 400 1rem/1.
 a { color: inherit; text-underline-offset: .2em; text-decoration-color: var(--quiet); }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 h1, h2, h3, p { margin: 0; }
-h1, h2 { font-family: Goldman, -apple-system, system-ui, sans-serif; font-weight: 700; font-style: italic; text-transform: uppercase; text-wrap: balance; }
-h1 { font-size: clamp(1.75rem, 5.6vw, 3rem); line-height: 1.12; }
-h2 { font-size: clamp(1.15rem, 2.6vw, 1.4rem); line-height: 1.25; }
+h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); font-weight: 600; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
+h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
 .quiet { color: var(--quiet); }
 .small { font-size: .875rem; }
 
 header { display: flex; justify-content: space-between; align-items: center; padding: 1rem clamp(1rem, 3vw, 1.75rem); }
-.logo { display: block; height: 1rem; fill: currentColor; }
+.logo { display: block; height: 1.125rem; fill: currentColor; }
 header a { text-decoration: none; padding: .45rem .9rem; border-radius: 99px; }
 header a:hover { background: var(--panel); }
 
@@ -113,7 +110,7 @@ footer { max-width: 44rem; margin: clamp(4rem, 10vh, 6rem) auto 0; padding: 0 1.
 </style>
 </head>
 <body>
-<header><svg class="logo" role="img" aria-label="Audio Lock" viewBox="0 0 725 60"><path d="M0 59L42 0L68 0L85 59L63 59L60 48L29 48L21 59ZM37 34L58 34L52 13L51 13ZM113 60Q103 60 99 55Q95 51 97 40L106 0L125 0L117 38Q116 43 118 45Q120 46 123 46L136 46Q140 46 142 44Q145 43 146 38L154 0L173 0L165 40Q163 51 157 55Q151 60 140 60ZM178 59L189 8L189 0L236 0Q248 0 253 5Q258 10 256 20L252 39Q249 49 242 54Q236 59 223 59ZM200 45L223 45Q231 45 232 38L236 21Q237 18 235 16Q234 14 230 14L207 14ZM263 59L275 0L295 0L282 59ZM319 59Q308 59 305 54Q301 49 303 39L307 20Q309 10 315 5Q321 0 331 0L361 0Q371 0 375 5Q379 10 377 20L373 39Q370 49 364 54Q359 59 348 59ZM329 45L344 45Q352 45 354 38L357 21Q359 14 351 14L335 14Q331 14 329 15Q327 17 326 21L322 38Q321 42 323 44Q325 45 329 45ZM408 59L411 51L422 0L441 0L431 45L467 45L470 58Q470 58 467 59Q465 59 458 59ZM499 59Q488 59 484 54Q480 49 483 39L487 20Q489 10 495 5Q500 0 511 0L540 0Q551 0 555 5Q559 10 556 20L552 39Q550 49 544 54Q538 59 528 59ZM509 45L524 45Q532 45 533 38L537 21Q538 14 531 14L515 14Q511 14 509 15Q507 17 506 21L502 38Q501 42 503 44Q505 45 509 45ZM584 59Q573 59 569 54Q566 50 568 39L572 21Q574 10 580 5Q587 0 596 0L626 0Q632 0 636 1Q639 2 639 2L634 15Q631 15 624 14Q617 14 606 14L601 14Q596 14 594 16Q592 17 591 21L588 38Q587 41 588 43Q589 45 594 45L598 45Q612 45 620 45Q628 44 629 44L633 55Q633 55 631 56Q628 57 623 58Q618 59 610 59ZM708 60Q703 60 699 58Q695 56 692 53Q691 51 689 49Q688 47 686 45Q683 42 680 39Q676 37 669 37L668 37L664 59L645 59L655 8L656 0L676 0L671 23L674 23Q676 23 677 23Q678 22 680 21Q682 19 686 15Q690 11 694 7Q697 3 700 0L724 0L719 6Q716 9 712 12Q709 15 705 18Q701 21 698 24Q695 26 693 28Q696 29 698 31Q700 32 702 34Q705 36 706 38Q708 40 710 42Q714 46 718 47Q722 48 723 48L717 59Q715 59 713 60Q711 60 708 60Z"/></svg> <a href="https://github.com/smithshelke/audio-lock">GitHub</a></header>
+<header><svg class="logo" role="img" aria-label="Audio Lock" viewBox="0 0 622.7 59.9"><path d="M0 58.9L41.6 0.1L67.6 0.1L84.5 58.9L63 58.9L60.3 48.2L28.7 48.2L21 58.9ZM37.1 34.4L57.6 34.4L52.4 13.1L51.4 13.1ZM102.8 59.9Q92.8 59.9 88.7 55.2Q84.5 50.5 86.7 40L95.1 0.1L114.6 0.1L106.6 38.2Q105.6 42.9 107.6 44.5Q109.5 46.1 112.9 46.1L125.8 46.1Q129 46.1 131.8 44.5Q134.5 42.8 135.5 38.2L143.5 0.1L162.7 0.1L154.3 40Q152.1 50.5 146.1 55.2Q140 59.9 129.9 59.9ZM154.5 58.9L165.2 8.1L165.8 0.1L212.2 0.1Q224.3 0.1 229.4 4.9Q234.4 9.7 232.3 19.9L228.3 39Q226.1 49.4 219.1 54.2Q212.1 58.9 199.9 58.9ZM176.9 45.1L199.8 45.1Q207.5 45.1 209.1 38L212.7 20.7Q213.3 17.8 212.1 15.8Q210.8 13.7 206.4 13.7L183.5 13.7ZM227.5 58.9L239.8 0.1L259 0.1L246.7 58.9ZM270.3 58.9Q259.7 58.9 255.8 54.2Q252 49.4 254.2 39L258.2 19.9Q260.3 9.7 266.1 4.9Q271.9 0.1 282.6 0.1L311.8 0.1Q322.3 0.1 326.2 4.9Q330 9.7 327.9 19.9L323.9 39Q321.7 49.4 315.8 54.2Q309.9 58.9 299.5 58.9ZM280.1 45.3L295.6 45.3Q303.4 45.3 304.8 38.2L308.5 20.7Q310 13.7 302.2 13.7L286.7 13.7Q282.7 13.7 280.4 15.3Q278 16.9 277.2 20.7L273.5 38.2Q272.8 41.9 274.4 43.6Q276.1 45.3 280.1 45.3ZM338 58.9L340.7 50.9L351.3 0.1L370.5 0.1L361.1 45.2L396.5 45.2L399.8 57.8Q399.7 58.2 397 58.6Q394.2 58.9 387.6 58.9ZM418.6 58.9Q407.9 58.9 404.1 54.2Q400.2 49.4 402.4 39L406.4 19.9Q408.6 9.7 414.4 4.9Q420.2 0.1 430.9 0.1L460.1 0.1Q470.6 0.1 474.4 4.9Q478.3 9.7 476.1 19.9L472.1 39Q469.9 49.4 464 54.2Q458.2 58.9 447.8 58.9ZM428.3 45.3L443.8 45.3Q451.6 45.3 453.1 38.2L456.8 20.7Q458.2 13.7 450.4 13.7L434.9 13.7Q430.9 13.7 428.6 15.3Q426.3 16.9 425.5 20.7L421.8 38.2Q421 41.9 422.7 43.6Q424.3 45.3 428.3 45.3ZM491.6 58.9Q480.9 58.9 477 54.2Q473.2 49.5 475.4 39L479.3 20.7Q481.5 9.9 487.9 5Q494.2 0 503.9 0L533.1 0Q540 0 543.5 0.8Q547 1.5 546.8 2.3L541.1 14.8Q538.7 14.5 531.5 14.2Q524.3 13.8 513.3 13.8L508.2 13.8Q503.5 13.8 501.5 15.6Q499.5 17.3 498.7 20.9L495.1 38Q494.4 41.4 495.5 43.3Q496.5 45.1 501.6 45.1L505.7 45.1Q520 45.1 527.6 44.8Q535.2 44.4 536.8 44L540.6 54.8Q540.5 55.3 538.2 56.3Q536 57.3 531 58.1Q526 58.9 517.4 58.9ZM606.5 59.9Q601.6 59.9 597.4 57.9Q593.2 55.9 590.4 52.5Q589 50.7 587.6 48.9Q586.2 47.1 584.8 45.3Q581.8 41.5 578 39.2Q574.2 37 567.8 37L566.8 37L562.2 58.9L543 58.9L553.7 8.1L554.3 0.1L574.5 0.1L569.7 23.2L572.7 23.2Q574.4 23.2 575.4 22.8Q576.5 22.3 577.8 21.1Q580.8 18.5 584.5 14.8Q588.3 11 591.9 7.1Q595.6 3.1 598.2 0.1L622.7 0.1L617.4 6.1Q614.3 8.8 610.6 12Q606.9 15.2 603.2 18.2Q599.6 21.3 596.6 23.8Q593.5 26.3 591.8 27.7Q594.6 29 596.5 30.7Q598.5 32.3 600.7 34.4Q602.8 36.3 604.4 37.9Q605.9 39.5 608.1 41.5Q612.6 45.7 616.3 46.8Q620 47.8 621.1 47.8L614.8 58.9Q613.7 59.2 611.5 59.6Q609.3 59.9 606.5 59.9Z"/></svg> <a href="https://github.com/smithshelke/audio-lock">GitHub</a></header>
 
 <main>
   <div class="hero">
@@ -147,7 +144,7 @@ footer { max-width: 44rem; margin: clamp(4rem, 10vh, 6rem) auto 0; padding: 0 1.
       <li><a href="https://github.com/smithshelke/audio-lock/releases/latest/download/Audio-Lock.dmg">Download Audio Lock</a> and open the file.</li>
       <li>Drag Audio Lock into the Applications folder.</li>
       <li>Open it. The first time, macOS says it can’t check the app, because it isn’t registered with Apple yet. Click Done, open System Settings, then Privacy &amp; Security, scroll down and click Open Anyway.</li>
-      <li>Choose your microphone and speaker. You can close the window: it keeps working, even after a restart.</li>
+      <li>Choose your microphone and speaker. You can close the window: Audio Lock stays in your menu bar, even after a restart.</li>
     </ol>
     <picture><source srcset="window-dark.png" media="(prefers-color-scheme: dark)"><img class="shot" src="window.png" width="840" height="466" loading="lazy" alt="The Audio Lock window: an on switch, a Microphone menu and a Speaker menu."></picture>
   </section>
@@ -177,7 +174,7 @@ footer { max-width: 44rem; margin: clamp(4rem, 10vh, 6rem) auto 0; padding: 0 1.
         <tr><th scope="row">Volume for each app</th><td>No</td><td>Yes</td></tr>
         <tr><th scope="row">Different speakers for different apps</th><td>No</td><td>Yes</td></tr>
         <tr><th scope="row">Equalizer and effects</th><td>No</td><td>Yes</td></tr>
-        <tr><th scope="row">How you use it</th><td>One small window, or the Terminal</td><td>Menu bar app</td></tr>
+        <tr><th scope="row">How you use it</th><td>Menu bar app, or the Terminal</td><td>Menu bar app</td></tr>
         <tr><th scope="row">macOS</th><td>12 or later</td><td>15 or later</td></tr>
       </tbody>
     </table>
@@ -188,9 +185,9 @@ footer { max-width: 44rem; margin: clamp(4rem, 10vh, 6rem) auto 0; padding: 0 1.
   <section>
     <h2>Questions</h2>
     <details><summary>Why do my AirPods sound muffled on my Mac?</summary><p>An app is using their mic, which puts Bluetooth into a low-quality call mode. Using a different mic brings the full quality back.</p></details>
-    <details><summary>It’s on, but the sound is still muffled. What now?</summary><p>An app that already has the Bluetooth mic open can keep it. End the call and start it again, or change the mic in that app’s own settings. Audio Lock’s window tells you if your headphones are still in call mode.</p></details>
+    <details><summary>It’s on, but the sound is still muffled. What now?</summary><p>An app that already has the Bluetooth mic open can keep it. End the call and start it again, or change the mic in that app’s own settings. Audio Lock’s menu tells you if your headphones are still in call mode.</p></details>
     <details><summary>Can I still use my Bluetooth mic?</summary><p>Yes. Choose it as your microphone, or turn Audio Lock off.</p></details>
-    <details><summary>How do I remove it?</summary><p>Turn it off in the window, then drag Audio Lock from Applications to the Trash. With Homebrew, run <code>audio-lock off</code>, then <code>brew uninstall audio-lock</code>.</p></details>
+    <details><summary>How do I remove it?</summary><p>Click its menu bar icon and choose Turn Off, then Quit. Then drag Audio Lock from Applications to the Trash. With Homebrew, run <code>audio-lock off</code>, then <code>brew uninstall audio-lock</code>.</p></details>
     <details><summary>Which Macs does it work on?</summary><p>It builds for Apple silicon and Intel Macs with macOS 12 or later. So far it has been run on macOS 27 with Apple silicon. If it fails on yours, <a href="https://github.com/smithshelke/audio-lock/issues">open an issue</a>.</p></details>
   </section>
 </main>
