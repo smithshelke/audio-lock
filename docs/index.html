@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>audio-lock: free, open source SoundSource alternative for Mac</title>
+<title>Audio Lock: free, open source SoundSource alternative for Mac</title>
 <meta name="description" content="Free, open source SoundSource alternative that keeps your Mac on the mic and speaker you choose. Stops AirPods and Bluetooth headphones sounding muffled.">
 <link rel="canonical" href="https://smithshelke.github.io/audio-lock/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="audio-lock: open source SoundSource alternative for Mac">
+<meta property="og:title" content="Audio Lock: open source SoundSource alternative for Mac">
 <meta property="og:description" content="Keeps your Mac on the mic and speaker you choose, so Bluetooth headphones stop sounding muffled. Free and open source.">
 <meta property="og:url" content="https://smithshelke.github.io/audio-lock/">
 <meta property="og:image" content="https://smithshelke.github.io/audio-lock/preview.png">
@@ -17,9 +17,11 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#212121">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d0d'/%3E%3Cpath d='M5 16h4l3-8 4 17 4-13 3 4h4' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"audio-lock","operatingSystem":"macOS 12 or later","applicationCategory":"UtilitiesApplication","description":"A free, open source SoundSource alternative for keeping a Mac on the microphone and speaker you choose.","url":"https://smithshelke.github.io/audio-lock/","downloadUrl":"https://github.com/smithshelke/audio-lock/releases/latest/download/Audio-Lock.dmg","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Audio Lock","operatingSystem":"macOS 12 or later","applicationCategory":"UtilitiesApplication","description":"A free, open source SoundSource alternative for keeping a Mac on the microphone and speaker you choose.","url":"https://smithshelke.github.io/audio-lock/","downloadUrl":"https://github.com/smithshelke/audio-lock/releases/latest/download/Audio-Lock.dmg","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
+<link rel="preload" href="michroma.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face { font-family: Michroma; src: url(michroma.woff2) format("woff2"); font-display: swap; }
 :root {
   color-scheme: light dark;
   --page: #ffffff; --panel: #f4f4f4; --raised: #ffffff; --line: #0000001a;
@@ -37,13 +39,14 @@ body { margin: 0; background: var(--page); color: var(--text); font: 400 1rem/1.
 a { color: inherit; text-underline-offset: .2em; text-decoration-color: var(--quiet); }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 h1, h2, h3, p { margin: 0; }
-h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); font-weight: 600; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
-h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+h1, h2, .name { font-family: Michroma, -apple-system, system-ui, sans-serif; font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(1.7rem, 5.4vw, 2.9rem); line-height: 1.25; letter-spacing: -.03em; }
+h2 { font-size: clamp(1.15rem, 2.6vw, 1.4rem); line-height: 1.35; letter-spacing: -.02em; }
 .quiet { color: var(--quiet); }
 .small { font-size: .875rem; }
 
 header { display: flex; justify-content: space-between; align-items: center; padding: 1rem clamp(1rem, 3vw, 1.75rem); }
-header span { font-weight: 600; font-size: 1.0625rem; }
+.name { font-size: 1.125rem; letter-spacing: -.02em; }
 header a { text-decoration: none; padding: .45rem .9rem; border-radius: 99px; }
 header a:hover { background: var(--panel); }
 
@@ -70,7 +73,8 @@ main { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
 .device.gone label { color: var(--quiet); text-decoration: line-through; cursor: default; }
 .link { font: inherit; font-size: .875rem; color: var(--quiet); background: none; border: 0; padding: .5rem .75rem; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 .switch { display: flex; justify-content: space-between; align-items: center; margin: .6rem .75rem 0; padding-top: .9rem; border-top: 1px solid var(--line); cursor: pointer; }
-.switch input { appearance: none; width: 2.5rem; height: 1.5rem; margin: 0; border-radius: 99px; background: var(--quiet); position: relative; cursor: pointer; transition: background .15s; }
+.switch { gap: 1rem; }
+.switch input { flex: none; appearance: none; width: 2.5rem; height: 1.5rem; margin: 0; border-radius: 99px; background: var(--quiet); position: relative; cursor: pointer; transition: background .15s; }
 .switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--page); transition: transform .15s; }
 .switch input:checked { background: var(--button); }
 .switch input:checked::after { transform: translateX(1rem); }
@@ -109,7 +113,7 @@ footer { max-width: 44rem; margin: clamp(4rem, 10vh, 6rem) auto 0; padding: 0 1.
 </style>
 </head>
 <body>
-<header><span>audio-lock</span> <a href="https://github.com/smithshelke/audio-lock">GitHub</a></header>
+<header><span class="name">Audio Lock</span> <a href="https://github.com/smithshelke/audio-lock">GitHub</a></header>
 
 <main>
   <div class="hero">
@@ -118,7 +122,7 @@ footer { max-width: 44rem; margin: clamp(4rem, 10vh, 6rem) auto 0; padding: 0 1.
     <div class="actions"><a class="pill main" href="https://github.com/smithshelke/audio-lock/releases/latest/download/Audio-Lock.dmg">Download for Mac</a> <a class="pill" href="#install">How to install</a></div>
     <p class="quiet small">For macOS 12 or later</p>
 
-    <form class="demo panel" aria-label="Demo of audio-lock">
+    <form class="demo panel" aria-label="Demo of Audio Lock">
       <fieldset>
         <legend>Try changing the mic</legend>
         <div class="device"><label><input type="radio" name="mic" value="usb" checked>USB microphone</label></div>
@@ -133,7 +137,7 @@ footer { max-width: 44rem; margin: clamp(4rem, 10vh, 6rem) auto 0; padding: 0 1.
   <section>
     <h2>Why your Mac sounds muffled</h2>
     <p>Connect Bluetooth headphones and macOS can make them your mic too. When an app uses that mic, Bluetooth drops to a call mode with much lower sound quality. On the speaker we tested, it fell from 48,000 Hz to 16,000 Hz.</p>
-    <p>audio-lock moves your Mac back to the mic you chose. If that one is unplugged, it uses another mic that isn’t Bluetooth. You can lock your speaker the same way.</p>
+    <p>Audio Lock moves your Mac back to the mic you chose. If that one is unplugged, it uses another mic that isn’t Bluetooth. You can lock your speaker the same way.</p>
     <p>It never listens to your mic and never goes online.</p>
   </section>
 
@@ -160,11 +164,11 @@ footer { max-width: 44rem; margin: clamp(4rem, 10vh, 6rem) auto 0; padding: 0 1.
   </section>
 
   <section id="soundsource">
-    <h2>audio-lock and SoundSource compared</h2>
-    <p>SoundSource, by Rogue Amoeba, is a full audio control app. audio-lock does one part of that job, for free. If you want volume for each app or an equalizer, SoundSource is the better choice.</p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Comparison of audio-lock and SoundSource">
+    <h2>Audio Lock and SoundSource compared</h2>
+    <p>SoundSource, by Rogue Amoeba, is a full audio control app. Audio Lock does one part of that job, for free. If you want volume for each app or an equalizer, SoundSource is the better choice.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Comparison of Audio Lock and SoundSource">
     <table>
-      <thead><tr><td></td><th scope="col">audio-lock</th><th scope="col">SoundSource 6</th></tr></thead>
+      <thead><tr><td></td><th scope="col">Audio Lock</th><th scope="col">SoundSource 6</th></tr></thead>
       <tbody>
         <tr><th scope="row">Price</th><td>Free</td><td>$49, with a free trial</td></tr>
         <tr><th scope="row">Source code</th><td>Open source, MIT licence</td><td>Proprietary</td></tr>
@@ -185,14 +189,14 @@ footer { max-width: 44rem; margin: clamp(4rem, 10vh, 6rem) auto 0; padding: 0 1.
     <h2>Questions</h2>
     <details><summary>Why do my AirPods sound muffled on my Mac?</summary><p>An app is using their mic, which puts Bluetooth into a low-quality call mode. Using a different mic brings the full quality back.</p></details>
     <details><summary>It’s on, but the sound is still muffled. What now?</summary><p>An app that already has the Bluetooth mic open can keep it. End the call and start it again, or change the mic in that app’s own settings. Audio Lock’s window tells you if your headphones are still in call mode.</p></details>
-    <details><summary>Can I still use my Bluetooth mic?</summary><p>Yes. Choose it as your microphone, or turn audio-lock off.</p></details>
-    <details><summary>How do I remove it?</summary><p>Turn it off in the window, then drag Audio Lock from Applications to the Trash. With Homebrew, run audio-lock off, then brew uninstall audio-lock.</p></details>
+    <details><summary>Can I still use my Bluetooth mic?</summary><p>Yes. Choose it as your microphone, or turn Audio Lock off.</p></details>
+    <details><summary>How do I remove it?</summary><p>Turn it off in the window, then drag Audio Lock from Applications to the Trash. With Homebrew, run <code>audio-lock off</code>, then <code>brew uninstall audio-lock</code>.</p></details>
     <details><summary>Which Macs does it work on?</summary><p>It builds for Apple silicon and Intel Macs with macOS 12 or later. So far it has been run on macOS 27 with Apple silicon. If it fails on yours, <a href="https://github.com/smithshelke/audio-lock/issues">open an issue</a>.</p></details>
   </section>
 </main>
 
 <footer class="quiet small">
-  <p>Free under the MIT licence. SoundSource is a product of Rogue Amoeba Software, Inc. audio-lock isn’t connected with them.</p>
+  <p>Free under the MIT licence. SoundSource is a product of Rogue Amoeba Software, Inc. Audio Lock isn’t connected with them.</p>
 </footer>
 
 <script>
@@ -204,14 +208,14 @@ function changed(v) {
   $("said").textContent = v === "bt" ? "Your headphones are now the mic too, so everything sounds muffled." : `Your Mac now uses the ${names[v]}.`;
   if ($("lock").checked && v !== "usb") timer = setTimeout(() => {
     radio("usb").checked = true;
-    $("said").textContent = "audio-lock switched back to the USB microphone. Full sound quality again.";
+    $("said").textContent = "Audio Lock switched back to the USB microphone. Full sound quality again.";
   }, 1100);
 }
 document.querySelectorAll("[name=mic]").forEach(r => r.addEventListener("change", () => changed(r.value)));
 $("lock").addEventListener("change", e => {
   const v = document.querySelector("[name=mic]:checked").value;
   if (e.target.checked && v !== "usb") changed(v);
-  else { clearTimeout(timer); $("said").textContent = e.target.checked ? "audio-lock is on." : "audio-lock is off. Now pick the Bluetooth headphones."; }
+  else { clearTimeout(timer); $("said").textContent = e.target.checked ? "Audio Lock is on." : "Audio Lock is off. Now pick the Bluetooth headphones."; }
 });
 document.querySelectorAll(".command").forEach(box => {
   const b = Object.assign(document.createElement("button"), { type: "button", className: "link", textContent: "Copy" });

@@ -1,14 +1,14 @@
-# audio-lock: an open source SoundSource alternative for Mac
+# Audio Lock: an open source SoundSource alternative for Mac
 
 A free, open source alternative to SoundSource for one job: keeping your Mac on the microphone and speaker you choose,
 even when macOS tries to switch.
 
 It also fixes muffled sound on AirPods and other Bluetooth headphones and speakers. When macOS uses their mic,
-Bluetooth drops to a low-quality call mode. audio-lock moves your Mac back to another mic.
+Bluetooth drops to a low-quality call mode. Audio Lock moves your Mac back to another mic.
 
 **[See the website and try the demo](https://smithshelke.github.io/audio-lock/)**
 
-![audio-lock keeps your Mac on the mic and speaker you choose](docs/preview.png)
+![Audio Lock keeps your Mac on the mic and speaker you choose](docs/preview.png)
 
 ## Install the app
 
@@ -47,7 +47,7 @@ Part of a name is enough, in upper or lower case. Each `on` replaces the setting
 and the speaker together to lock both.
 
 - **Locked mic or speaker:** used whenever it is connected. When it comes back, so does the lock.
-- **Mic not locked, or not connected:** if macOS picks a Bluetooth mic, audio-lock goes back to the last other mic you
+- **Mic not locked, or not connected:** if macOS picks a Bluetooth mic, Audio Lock goes back to the last other mic you
   used, then the built-in one. Any other mic is left alone.
 - **Speaker not locked, or not connected:** macOS decides.
 
@@ -57,14 +57,14 @@ and never goes online.
 ## Compared with SoundSource
 
 [SoundSource](https://rogueamoeba.com/soundsource/), by Rogue Amoeba, is a full audio control app with volume and output
-for each app, an equalizer and effects. audio-lock has none of those. It covers keeping your chosen mic and speaker, for
+for each app, an equalizer and effects. Audio Lock has none of those. It covers keeping your chosen mic and speaker, for
 free.
 
 ## Good to know
 
 - An app that already has a device open, or is set to use one by name, can keep it until you restart the call or change
   the device in that app.
-- If two devices have the same name, audio-lock can't tell them apart.
+- If two devices have the same name, Audio Lock can't tell them apart.
 - After an upgrade, run `on` again, or log out and back in, to start the new version.
 - It builds for Apple silicon and Intel. So far it has been run on macOS 27 with Apple silicon.
 - Log: `~/Library/Logs/audio-lock.log`
@@ -92,5 +92,5 @@ Then use `./audio-lock` in place of `audio-lock`. If you move the folder, run `.
 
 ## Licence
 
-[MIT](LICENSE). SoundSource is a product of Rogue Amoeba Software, Inc. audio-lock is a separate project and isn't
+[MIT](LICENSE). SoundSource is a product of Rogue Amoeba Software, Inc. Audio Lock is a separate project and isn't
 connected with them.
