@@ -10,7 +10,17 @@ Bluetooth drops to a low-quality call mode. audio-lock moves your Mac back to an
 
 ![audio-lock keeps your Mac on the mic and speaker you choose](docs/preview.png)
 
-## Install
+## Install the app
+
+1. [Download Audio Lock](https://github.com/smithshelke/audio-lock/releases/latest/download/Audio-Lock.dmg) and open the file.
+2. Drag Audio Lock into the Applications folder.
+3. Open it. The first time, macOS says it can't check the app, because it isn't registered with Apple yet. Click Done,
+   open System Settings, then Privacy & Security, scroll down and click Open Anyway.
+4. Choose your microphone and speaker. You can close the window: it keeps working, also after a restart.
+
+To remove it, turn it off in the window, then drag it from Applications to the Trash.
+
+## Install for the Terminal
 
 With [Homebrew](https://brew.sh), on macOS 12 or later:
 
@@ -48,7 +58,7 @@ and never goes online.
 
 [SoundSource](https://rogueamoeba.com/soundsource/), by Rogue Amoeba, is a full audio control app with volume and output
 for each app, an equalizer and effects. audio-lock has none of those. It covers keeping your chosen mic and speaker, for
-free, from the Terminal.
+free.
 
 ## Good to know
 
@@ -59,7 +69,7 @@ free, from the Terminal.
 - It builds for Apple silicon and Intel. So far it has been run on macOS 27 with Apple silicon.
 - Log: `~/Library/Logs/audio-lock.log`
 
-## Remove it
+## Remove the Terminal version
 
 ```bash
 audio-lock off
@@ -77,6 +87,8 @@ swiftc -O audio-lock.swift -o audio-lock
 ```
 
 Then use `./audio-lock` in place of `audio-lock`. If you move the folder, run `./audio-lock on` again.
+
+`app/build.sh` builds the app and the DMG into `build`.
 
 ## Licence
 

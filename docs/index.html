@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#d9e8df">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b4f'/%3E%3Cpath d='M5 16h4l3-8 4 17 4-13 3 4h4' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"audio-lock","operatingSystem":"macOS 12 or later","applicationCategory":"UtilitiesApplication","description":"A free, open source SoundSource alternative for keeping a Mac on the microphone and speaker you choose.","url":"https://smithshelke.github.io/audio-lock/","downloadUrl":"https://github.com/smithshelke/audio-lock","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"audio-lock","operatingSystem":"macOS 12 or later","applicationCategory":"UtilitiesApplication","description":"A free, open source SoundSource alternative for keeping a Mac on the microphone and speaker you choose.","url":"https://smithshelke.github.io/audio-lock/","downloadUrl":"https://github.com/smithshelke/audio-lock/releases/latest/download/Audio-Lock.dmg","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <style>
 :root {
@@ -79,6 +79,7 @@ pre { flex: 1; min-width: 0; margin: 0; padding: .9rem 1rem; overflow-x: auto; f
 code { font: .92em var(--code); }
 .command button { flex: none; margin: .55rem .6rem .55rem 0; font: 600 .875rem "Avenir Next", Avenir, system-ui, sans-serif; color: var(--lock); background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: .25rem .6rem; cursor: pointer; }
 
+.shot { display: block; max-width: 100%; height: auto; margin-top: 1rem; border: 1px solid var(--rule); border-radius: 10px; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; min-width: 34rem; }
 th, td { text-align: left; vertical-align: top; padding: .75rem 1.25rem .75rem 0; border-bottom: 1px solid var(--rule); }
@@ -106,7 +107,8 @@ footer p + p { margin-top: .5rem; }
     <div>
       <h1>An open source SoundSource alternative that locks your Mac’s mic and speaker</h1>
       <p class="lede">Connect Bluetooth headphones and macOS can make them your mic too. Then everything you hear turns muffled. audio-lock puts your Mac back on the devices you chose.</p>
-      <div class="actions"><a class="button" href="#install">Install audio-lock</a> <a href="https://github.com/smithshelke/audio-lock">Read the code on GitHub</a></div>
+      <div class="actions"><a class="button" href="https://github.com/smithshelke/audio-lock/releases/latest/download/Audio-Lock.dmg">Download for Mac</a> <a href="#install">How to install it</a></div>
+      <p class="note" style="margin-top: 1rem">Free. For macOS 12 or later.</p>
     </div>
     <form class="demo" aria-label="Demo of audio-lock">
       <fieldset>
@@ -141,17 +143,29 @@ footer p + p { margin-top: .5rem; }
 
   <section class="wrap split" id="install">
     <h2>Install it</h2>
-    <ol>
-      <li>Install it with <a href="https://brew.sh">Homebrew</a>.
-        <div class="command"><pre><code>brew install smithshelke/tap/audio-lock</code></pre></div></li>
-      <li>See the names of your mics and speakers.
-        <div class="command"><pre><code>audio-lock status</code></pre></div></li>
-      <li>Lock the ones you want. Part of a name is enough. It starts now, and every time you log in.
-        <div class="command"><pre><code>audio-lock on --mic "MacBook" --speaker "AirPods"</code></pre></div></li>
-      <li>Turn it off whenever you like.
-        <div class="command"><pre><code>audio-lock off</code></pre></div></li>
-    </ol>
-    <p class="note" style="grid-column: -2">No Homebrew? <a href="https://github.com/smithshelke/audio-lock#build-it-yourself">Build it yourself</a> from one file.</p>
+    <div>
+      <ol>
+        <li><a href="https://github.com/smithshelke/audio-lock/releases/latest/download/Audio-Lock.dmg">Download Audio Lock</a> and open the file.</li>
+        <li>Drag Audio Lock into the Applications folder.</li>
+        <li>Open Audio Lock. The first time, macOS says it can’t check the app, because it isn’t registered with Apple yet. Click Done, open System Settings, then Privacy &amp; Security, scroll down and click Open Anyway.</li>
+        <li>Choose your microphone and speaker. That’s it: you can close the window, and it keeps working after you restart.
+          <img class="shot" src="window.png" width="400" height="214" alt="The Audio Lock window: an on switch, a Microphone menu and a Speaker menu."></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap split" id="terminal">
+    <h2>Or use the Terminal</h2>
+    <div class="stack">
+      <p>Install it with <a href="https://brew.sh">Homebrew</a>. There’s no macOS warning this way, because your Mac builds the app itself.</p>
+      <div class="command"><pre><code>brew install smithshelke/tap/audio-lock</code></pre></div>
+      <p>See the names of your mics and speakers.</p>
+      <div class="command"><pre><code>audio-lock status</code></pre></div>
+      <p>Lock the ones you want. Part of a name is enough.</p>
+      <div class="command"><pre><code>audio-lock on --mic "MacBook" --speaker "AirPods"</code></pre></div>
+      <p>Turn it off.</p>
+      <div class="command"><pre><code>audio-lock off</code></pre></div>
+    </div>
   </section>
 
   <section class="wrap stack" id="soundsource">
@@ -168,7 +182,7 @@ footer p + p { margin-top: .5rem; }
         <tr><th scope="row">Volume for each app</th><td>No</td><td>Yes</td></tr>
         <tr><th scope="row">Different speakers for different apps</th><td>No</td><td>Yes</td></tr>
         <tr><th scope="row">Equalizer and effects</th><td>No</td><td>Yes</td></tr>
-        <tr><th scope="row">How you use it</th><td>Terminal commands</td><td>Menu bar app</td></tr>
+        <tr><th scope="row">How you use it</th><td>One small window, or the Terminal</td><td>Menu bar app</td></tr>
         <tr><th scope="row">macOS</th><td>12 or later</td><td>15 or later</td></tr>
       </tbody>
     </table>
@@ -182,9 +196,11 @@ footer p + p { margin-top: .5rem; }
       <h3>Why do my AirPods or Bluetooth headphones sound muffled on my Mac?</h3>
       <p>An app is using their mic. Bluetooth then switches to a call mode with much lower sound quality. Using a different mic brings the full quality back.</p>
       <h3>It’s on, but the sound is still muffled. What now?</h3>
-      <p>An app that already has the Bluetooth mic open can keep it. End the call and start it again, or change the mic in that app’s own settings. <code>audio-lock status</code> tells you if your headphones are still in call mode.</p>
+      <p>An app that already has the Bluetooth mic open can keep it. End the call and start it again, or change the mic in that app’s own settings. Audio Lock’s window tells you if your headphones are still in call mode.</p>
       <h3>Can I still use my Bluetooth mic?</h3>
-      <p>Yes. Lock to it by name with <code>--mic</code>, or turn audio-lock off.</p>
+      <p>Yes. Choose it as your microphone, or turn audio-lock off.</p>
+      <h3>How do I remove it?</h3>
+      <p>Turn it off in the window, then drag Audio Lock from Applications to the Trash.</p>
       <h3>Which Macs does it work on?</h3>
       <p>It builds for Apple silicon and Intel Macs with macOS 12 or later. So far it has been run on macOS 27 with Apple silicon. If it fails on yours, <a href="https://github.com/smithshelke/audio-lock/issues">open an issue</a>.</p>
     </div>

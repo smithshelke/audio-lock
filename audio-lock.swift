@@ -2,7 +2,7 @@
 // It also stops macOS from using a Bluetooth speaker or headset as the mic: when a Bluetooth mic is in use, Bluetooth
 // audio drops to a low-quality call mode and everything sounds muffled.
 import CoreAudio
-import Foundation
+import SwiftUI
 
 let label = "local.audio-lock"
 let home = FileManager.default.homeDirectoryForCurrentUser
@@ -179,9 +179,13 @@ func turnOff() {
     try? FileManager.default.removeItem(at: plistURL)
 }
 
-func turnOn(_ choice: Choice) {
+/// Returns what went wrong, or nil.
+func turnOn(_ choice: Choice) -> String? {
     guard var program = Bundle.main.executableURL?.resolvingSymlinksInPath().path else {
-        fail("Could not find the audio-lock program")
+        return "Could not find the audio-lock program"
+    }
+    if program.contains("/AppTranslocation/") || program.hasPrefix("/Volumes/") {
+        return "Move Audio Lock to your Applications folder, then open it again"
     }
     // Homebrew installs each version in its own folder. This path stays the same after an upgrade.
     program = program.replacingOccurrences(of: "/Cellar/audio-lock/[^/]+/", with: "/opt/audio-lock/",
@@ -189,29 +193,156 @@ func turnOn(_ choice: Choice) {
     turnOff()
     let job: [String: Any] = [
         "Label": label, "ProgramArguments": [program, "run"] + choice.arguments,
-        "RunAtLoad": true, "KeepAlive": true,
+        "RunAtLoad": true, "KeepAlive": ["PathState": [program: true]],  // stops by itself if the app is deleted
         "StandardOutPath": logURL.path, "StandardErrorPath": logURL.path,
     ]
     do {
         try FileManager.default.createDirectory(at: plistURL.deletingLastPathComponent(), withIntermediateDirectories: true)
         try PropertyListSerialization.data(fromPropertyList: job, format: .xml, options: 0).write(to: plistURL)
-    } catch { fail("Could not write \(plistURL.path): \(error.localizedDescription)") }
-    guard launchctl("bootstrap", "gui/\(getuid())", plistURL.path) == 0 else { fail("macOS refused to start audio-lock") }
-    print("audio-lock is on, and starts by itself when you log in. Turn it off with: audio-lock off")
+    } catch { return "Could not write \(plistURL.path): \(error.localizedDescription)" }
+    return launchctl("bootstrap", "gui/\(getuid())", plistURL.path) == 0 ? nil : "macOS refused to start audio-lock"
+}
+
+func savedChoice() -> Choice {
+    let job = NSDictionary(contentsOf: plistURL)?["ProgramArguments"] as? [String]
+    return Choice(Array((job ?? []).dropFirst(2)))
+}
+
+/// The speaker in use, if it is a Bluetooth one in call mode.
+func muffledSpeaker() -> String? {
+    guard let out = current(.speaker), out.isBluetooth, out.sampleRate > 0, out.sampleRate <= 24_000 else { return nil }
+    return out.name
 }
 
 func status() {
-    let job = NSDictionary(contentsOf: plistURL)?["ProgramArguments"] as? [String]
-    let choice = Choice(Array((job ?? []).dropFirst(2)))
+    let choice = savedChoice()
     print("audio-lock: \(isOn() ? "on" : "off")")
     for (kind, title, locked) in [(Kind.mic, "Mics", choice.mic), (.speaker, "Speakers", choice.speaker)] {
         print("\(title)\(locked.map { " (locked to \($0))" } ?? ""):")
         let now = current(kind)
         for d in devices(kind) { print("  \(d.id == now?.id ? "*" : " ") \(d.name)\(d.isBluetooth ? " (Bluetooth)" : "")") }
     }
-    if let out = current(.speaker), out.isBluetooth, out.sampleRate > 0, out.sampleRate <= 24_000 {
-        print("\(out.name) is in call mode and sounds muffled: an app is using its mic")
+    if let name = muffledSpeaker() { print("\(name) is in call mode and sounds muffled: an app is using its mic") }
+}
+
+// MARK: App window
+
+/// Shows and changes the same settings as the commands. The lock runs on its own, so the window can be closed.
+final class Settings: ObservableObject {
+    @Published var on = false
+    @Published var choice = Choice([])
+    @Published var mics: [String] = []
+    @Published var speakers: [String] = []
+    @Published var muffled: String?
+    @Published var problem: String?
+
+    init() {
+        refresh()
+        for selector in [Kind.mic.selector, Kind.speaker.selector, kAudioHardwarePropertyDevices] {
+            var a = address(selector)
+            AudioObjectAddPropertyListenerBlock(system, &a, .main) { [weak self] _, _ in self?.refresh() }
+        }
     }
+
+    func refresh() {
+        on = isOn()
+        choice = savedChoice()
+        mics = names(.mic, choice.mic)
+        speakers = names(.speaker, choice.speaker)
+        muffled = muffledSpeaker()
+    }
+
+    /// Connected devices once each, plus the locked one if it is not connected.
+    func names(_ kind: Kind, _ locked: String?) -> [String] {
+        var seen = Set<String>()
+        let all = devices(kind).map(\.name) + (locked.map { [$0] } ?? [])
+        return all.filter { seen.insert($0).inserted }
+    }
+
+    func apply(_ new: Choice) {
+        problem = turnOn(new)
+        refresh()
+    }
+
+    func set(on wanted: Bool) {
+        if wanted { apply(Choice([])) } else { turnOff(); refresh() }
+    }
+}
+
+struct SettingsView: View {
+    @ObservedObject var settings: Settings
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Toggle(isOn: Binding(get: { settings.on }, set: { settings.set(on: $0) })) {
+                Text(settings.on ? "Audio Lock is on" : "Audio Lock is off").font(.title3.weight(.semibold))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .toggleStyle(.switch)
+            VStack(alignment: .leading, spacing: 10) {
+                picker("Microphone", settings.mics, free: "Any, except Bluetooth", \.mic)
+                picker("Speaker", settings.speakers, free: "Any", \.speaker)
+            }
+            if let name = settings.muffled {
+                note("\(name) sounds muffled because an app is using its mic. End the call and start it again.")
+            }
+            note(settings.on
+                ? "If anything changes these, your Mac switches back. You can close this window. It stays on, and starts when you log in."
+                : "Choose a microphone or speaker, and your Mac will stay on it.")
+        }
+        .padding(24)
+        .frame(width: 400)
+        .fixedSize()
+        .alert("Audio Lock couldn’t turn on", isPresented: Binding(
+            get: { settings.problem != nil }, set: { if !$0 { settings.problem = nil } })) {
+            Button("OK") {}
+        } message: { Text((settings.problem ?? "") + ".") }
+    }
+
+    func note(_ text: String) -> some View {
+        Text(text).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+    }
+
+    func picker(_ title: String, _ names: [String], free: String, _ path: WritableKeyPath<Choice, String?>) -> some View {
+        HStack {
+            Text(title).frame(width: 90, alignment: .leading)
+            Picker(title, selection: Binding(
+                get: { settings.choice[keyPath: path] ?? "" },
+                set: { name in
+                    var new = settings.choice
+                    new[keyPath: path] = name.isEmpty ? nil : name
+                    settings.apply(new)
+                })) {
+                Text(free).tag("")
+                Divider()
+                ForEach(names, id: \.self) { Text($0).tag($0) }
+            }
+            .labelsHidden()
+        }
+    }
+}
+
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    var window: NSWindow?
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        let bar = NSMenu(), item = NSMenuItem(), menu = NSMenu()
+        menu.addItem(withTitle: "Close Window", action: #selector(NSWindow.performClose), keyEquivalent: "w")
+        menu.addItem(withTitle: "Quit Audio Lock", action: #selector(NSApplication.terminate), keyEquivalent: "q")
+        item.submenu = menu
+        bar.addItem(item)
+        NSApp.mainMenu = bar
+
+        let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(settings: Settings())))
+        window.title = "Audio Lock"
+        window.styleMask = [.titled, .closable, .miniaturizable]
+        window.center()
+        window.makeKeyAndOrderFront(nil)
+        self.window = window
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ app: NSApplication) -> Bool { true }
 }
 
 let usage = """
@@ -224,13 +355,20 @@ let usage = """
 
 let arguments = Array(CommandLine.arguments.dropFirst())
 let options = Array(arguments.dropFirst())
+if arguments.isEmpty, Bundle.main.bundleIdentifier != nil {
+    let delegate = AppDelegate()
+    NSApplication.shared.delegate = delegate
+    NSApplication.shared.setActivationPolicy(.regular)
+    NSApplication.shared.run()
+}
 switch arguments.first ?? "status" {
 case "status": status()
 case "run": run(Choice(options))
 case "on":
     var choice = Choice(options)
     choice.resolve()
-    turnOn(choice)
+    if let problem = turnOn(choice) { fail(problem) }
+    print("audio-lock is on, and starts by itself when you log in. Turn it off with: audio-lock off")
 case "off": turnOff(); print("audio-lock is off")
 case "use":
     let choice = Choice(options)
