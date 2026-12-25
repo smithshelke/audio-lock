@@ -8,7 +8,7 @@ Bluetooth drops to a low-quality call mode. Audio Lock moves your Mac back to an
 
 **[See the website and try the demo](https://smithshelke.github.io/audio-lock/)**
 
-![Audio Lock keeps your Mac on the mic and speaker you choose](docs/preview.png)
+<picture><source srcset="docs/desktop-dark.png" media="(prefers-color-scheme: dark)"><img src="docs/desktop.png" alt="Audio Lock’s menu, open in a Mac’s menu bar"></picture>
 
 ## Install the app
 

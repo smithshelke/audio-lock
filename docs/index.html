@@ -56,8 +56,32 @@ main { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
 .pill.main { background: var(--button); color: var(--on-button); border-color: transparent; }
 .pill.main:hover { background: var(--hover); }
 
+/* A drawn Mac desktop with the app's menu open. The hills are sound waves. */
+.desk { position: relative; left: 50%; transform: translateX(-50%); width: min(60rem, 100vw - 2.5rem); min-height: 32em; aspect-ratio: 16 / 10; margin-top: clamp(2.5rem, 7vh, 4rem); overflow: hidden; border-radius: 28px; font-size: clamp(12.5px, 1.75vw, 17px); line-height: 1.3; text-align: left; color: #0d0d0d; background: linear-gradient(#7fb2e8, #cfe0f0 44%, #fce4d2 64%); user-select: none; -webkit-user-select: none; }
+.view { position: absolute; inset: 0; width: 100%; height: 100%; }
+.h1 { fill: #a9c3e6; } .h2 { fill: #7fa3d8; } .h3 { fill: #5580c4; } .h4 { fill: #315ea8; } .h5 { fill: #1b3f82; }
+.bar { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 1.1em; height: 2.3em; padding: 0 1.1em; background: #ffffff59; }
+.bar svg { width: 1.6em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bar .lit { box-sizing: content-box; padding: .3em .45em; margin: 0 -.45em; border-radius: .5em; background: #00000024; }
+.apps { display: flex; gap: 1.3em; margin-right: auto; }
+.menu { position: absolute; top: 2.75em; right: 5.4em; width: 18.5em; margin: 0; padding: .45em; list-style: none; border-radius: 1em; background: #f7f8fbeb; box-shadow: 0 0 0 .5px #00000026, 0 1.4em 3.4em #0b1f4959; }
+.menu li { display: block; margin: 0; padding: .28em .8em .28em 2em; }
+.menu li::before { content: none; }
+.menu .on::before { content: ""; position: absolute; font-size: 1em; left: .85em; top: .5em; width: .32em; height: .68em; border: solid currentColor; border-width: 0 .13em .13em 0; border-radius: 0; background: none; transform: rotate(42deg); }
+.menu .dim { padding-left: .8em; font-size: .9em; font-weight: 600; color: #6b6f78; }
+.menu .line { height: 1px; margin: .4em .8em; padding: 0; background: #0000001f; }
+.menu span { float: right; color: #6b6f78; }
+@media (prefers-color-scheme: dark) {
+  .desk { color: #f2f3f5; background: linear-gradient(#0c1430, #27305e 42%, #8a5a78 66%); }
+  .h1 { fill: #55497c; } .h2 { fill: #3b3d72; } .h3 { fill: #283162; } .h4 { fill: #18224c; } .h5 { fill: #0d1534; }
+  .bar { background: #0000002e; } .bar .lit { background: #ffffff33; }
+  .menu { background: #2a2c35f0; box-shadow: 0 0 0 .5px #ffffff2e, 0 1.4em 3.4em #0009; }
+  .menu .dim, .menu span { color: #a5a9b4; } .menu .line { background: #ffffff24; }
+}
+@media (max-width: 760px) { .desk { aspect-ratio: 4 / 5; } .apps span { display: none; } .menu { right: 1em; } }
+
 .panel { background: var(--panel); border-radius: 28px; }
-.demo { max-width: 28rem; margin: clamp(2.5rem, 7vh, 4rem) auto 0; padding: 1.4rem 1rem 1.25rem; text-align: left; }
+.demo { max-width: 28rem; margin: 2.5rem auto 0; padding: 1.4rem 1rem 1.25rem; text-align: left; }
 .demo fieldset { border: 0; margin: 0; padding: 0; }
 .demo legend { padding: 0 .75rem .6rem; font-weight: 600; }
 .device { display: flex; align-items: center; border-radius: 14px; }
@@ -119,6 +143,27 @@ footer { max-width: 44rem; margin: clamp(4rem, 10vh, 6rem) auto 0; padding: 0 1.
     <div class="actions"><a class="pill main" href="https://github.com/smithshelke/audio-lock/releases/latest/download/Audio-Lock.dmg">Download for Mac</a> <a class="pill" href="#install">How to install</a></div>
     <p class="quiet small">For macOS 12 or later</p>
 
+    <div class="desk" role="img" aria-label="Audio Lock’s menu, open in a Mac’s menu bar. The MacBook Pro microphone and the AirPods are ticked.">
+      <svg class="view" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="h1" d="M-40 589Q0 567 20 558Q40 548 60 544Q80 541 100 544Q120 548 140 559Q160 569 180 582Q200 594 220 605Q240 616 260 622Q280 628 300 630Q320 631 340 632Q360 633 380 636Q400 640 420 632Q440 624 460 613Q480 603 500 593Q520 584 540 580Q560 575 580 575Q600 575 620 577Q640 578 660 577Q680 575 700 568Q720 561 740 549Q760 537 780 527Q800 516 820 512Q840 509 860 516Q880 523 900 541Q920 559 940 583Q960 606 980 617Q1000 629 1020 612Q1040 595 1060 585Q1080 576 1100 573Q1120 569 1140 569Q1160 569 1180 570Q1200 571 1220 573Q1240 574 1260 576Q1280 579 1300 583Q1320 587 1340 593Q1360 600 1380 609Q1400 618 1420 628Q1440 638 1460 631Q1480 624 1500 617Q1520 611 1540 608Q1560 605 1580 606Q1600 607 1620 611V1000H-40Z"/><path class="h2" d="M-40 688Q0 691 20 686Q40 681 60 672Q80 663 100 653Q120 644 140 639Q160 634 180 635Q200 635 220 639Q240 643 260 646Q280 650 300 651Q320 652 340 651Q360 649 380 649Q400 649 420 653Q440 657 460 666Q480 676 500 690Q520 704 540 704Q560 704 580 690Q600 677 620 667Q640 658 660 654Q680 650 700 650Q720 650 740 653Q760 656 780 659Q800 663 820 666Q840 669 860 673Q880 676 900 680Q920 685 940 692Q960 700 980 708Q1000 716 1020 702Q1040 687 1060 672Q1080 657 1100 647Q1120 637 1140 635Q1160 633 1180 638Q1200 644 1220 653Q1240 662 1260 669Q1280 676 1300 675Q1320 675 1340 666Q1360 658 1380 645Q1400 633 1420 623Q1440 613 1460 611Q1480 610 1500 617Q1520 625 1540 640Q1560 654 1580 670Q1600 685 1620 699V1000H-40Z"/><path class="h3" d="M-40 770Q0 770 20 772Q40 774 60 779Q80 785 100 791Q120 798 140 787Q160 775 180 763Q200 750 220 739Q240 728 260 721Q280 714 300 712Q320 711 340 714Q360 717 380 724Q400 730 420 738Q440 746 460 754Q480 762 500 771Q520 779 540 789Q560 798 580 783Q600 768 620 750Q640 731 660 714Q680 697 700 686Q720 675 740 675Q760 674 780 684Q800 694 820 709Q840 724 860 737Q880 750 900 755Q920 759 940 755Q960 750 980 741Q1000 731 1020 723Q1040 715 1060 715Q1080 715 1100 724Q1120 733 1140 749Q1160 764 1180 781Q1200 797 1220 787Q1240 776 1260 767Q1280 758 1300 752Q1320 746 1340 741Q1360 735 1380 730Q1400 724 1420 718Q1440 713 1460 710Q1480 707 1500 709Q1520 712 1540 719Q1560 727 1580 740Q1600 752 1620 765V1000H-40Z"/><path class="h4" d="M-40 853Q0 851 20 830Q40 809 60 798Q80 787 100 784Q120 780 140 781Q160 781 180 781Q200 781 220 780Q240 779 260 779Q280 778 300 782Q320 786 340 795Q360 803 380 816Q400 828 420 840Q440 852 460 860Q480 867 500 869Q520 870 540 867Q560 864 580 861Q600 857 620 858Q640 858 660 863Q680 869 700 871Q720 872 740 862Q760 851 780 843Q800 834 820 829Q840 824 860 823Q880 822 900 824Q920 825 940 828Q960 831 980 834Q1000 837 1020 840Q1040 843 1060 846Q1080 850 1100 856Q1120 861 1140 870Q1160 879 1180 866Q1200 852 1220 836Q1240 820 1260 805Q1280 791 1300 781Q1320 772 1340 772Q1360 771 1380 778Q1400 785 1420 797Q1440 809 1460 820Q1480 831 1500 837Q1520 844 1540 846Q1560 848 1580 849Q1600 849 1620 852V1000H-40Z"/><path class="h5" d="M-40 923Q0 935 20 942Q40 950 60 955Q80 960 100 958Q120 957 140 958Q160 959 180 958Q200 958 220 958Q240 957 260 958Q280 959 300 954Q320 949 340 942Q360 936 380 929Q400 922 420 916Q440 910 460 907Q480 904 500 905Q520 905 540 908Q560 911 580 916Q600 921 620 926Q640 932 660 938Q680 944 700 952Q720 959 740 947Q760 935 780 919Q800 904 820 886Q840 869 860 854Q880 839 900 832Q920 825 940 828Q960 832 980 845Q1000 858 1020 876Q1040 894 1060 911Q1080 927 1100 938Q1120 949 1140 953Q1160 957 1180 957Q1200 957 1220 957Q1240 958 1260 956Q1280 955 1300 948Q1320 942 1340 934Q1360 927 1380 922Q1400 917 1420 915Q1440 914 1460 915Q1480 917 1500 918Q1520 920 1540 919Q1560 918 1580 915Q1600 912 1620 905V1000H-40Z"/></svg>
+      <div class="bar"><span class="apps"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span></span>
+        <svg class="lit" viewBox="0 0 24 16"><path d="M1 9h5l3-7 4 13 3-9 2 3h5"/></svg>
+        <svg viewBox="0 0 24 16"><path d="M3 6.2a13 13 0 0 1 18 0M6.3 9.6a8.2 8.2 0 0 1 11.4 0M9.6 12.9a3.4 3.4 0 0 1 4.8 0"/></svg>
+        <span>Fri 9:41</span></div>
+      <ul class="menu">
+        <li class="dim">Audio Lock is on</li><li>Turn Off</li><li class="line"></li>
+        <li class="dim">Microphone</li><li>Any, except Bluetooth</li><li>AirPods</li><li class="on">MacBook Pro Microphone</li><li>USB Microphone</li><li class="line"></li>
+        <li class="dim">Speaker</li><li>Any</li><li class="on">AirPods</li><li>MacBook Pro Speakers</li><li class="line"></li>
+        <li>Open Window</li><li>Quit Audio Lock<span>⌘Q</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <h2>Why your Mac sounds muffled</h2>
+    <p>Connect Bluetooth headphones and macOS can make them your mic too. When an app uses that mic, Bluetooth drops to a call mode with much lower sound quality. On the speaker we tested, it fell from 48,000 Hz to 16,000 Hz.</p>
+    <p>Audio Lock moves your Mac back to the mic you chose. If that one is unplugged, it uses another mic that isn’t Bluetooth. You can lock your speaker the same way.</p>
+    <p>It never listens to your mic and never goes online.</p>
+
     <form class="demo panel" aria-label="Demo of Audio Lock">
       <fieldset>
         <legend>Try changing the mic</legend>
@@ -129,13 +174,6 @@ footer { max-width: 44rem; margin: clamp(4rem, 10vh, 6rem) auto 0; padding: 0 1.
       <label class="switch">Lock to the USB microphone <input type="checkbox" role="switch" id="lock" checked></label>
       <p class="quiet small" id="said" role="status">Pick the Bluetooth headphones and see what happens.</p>
     </form>
-  </div>
-
-  <section>
-    <h2>Why your Mac sounds muffled</h2>
-    <p>Connect Bluetooth headphones and macOS can make them your mic too. When an app uses that mic, Bluetooth drops to a call mode with much lower sound quality. On the speaker we tested, it fell from 48,000 Hz to 16,000 Hz.</p>
-    <p>Audio Lock moves your Mac back to the mic you chose. If that one is unplugged, it uses another mic that isn’t Bluetooth. You can lock your speaker the same way.</p>
-    <p>It never listens to your mic and never goes online.</p>
   </section>
 
   <section id="install">
