@@ -12,163 +12,154 @@
 <meta property="og:url" content="https://smithshelke.github.io/audio-lock/">
 <meta property="og:image" content="https://smithshelke.github.io/audio-lock/preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#d9e8df">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6b4f'/%3E%3Cpath d='M5 16h4l3-8 4 17 4-13 3 4h4' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#212121">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d0d'/%3E%3Cpath d='M5 16h4l3-8 4 17 4-13 3 4h4' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"audio-lock","operatingSystem":"macOS 12 or later","applicationCategory":"UtilitiesApplication","description":"A free, open source SoundSource alternative for keeping a Mac on the microphone and speaker you choose.","url":"https://smithshelke.github.io/audio-lock/","downloadUrl":"https://github.com/smithshelke/audio-lock/releases/latest/download/Audio-Lock.dmg","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <style>
 :root {
-  --paper: #ffffff;
-  --meter: #d9e8df;
-  --rule: #b9cfc3;
-  --ink: #12312a;
-  --soft: #46635a;
-  --lock: #0b6b4f;
-  --muffled: #8a2f5c;
-  --code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+  --page: #ffffff; --panel: #f4f4f4; --raised: #ffffff; --line: #0000001a;
+  --text: #0d0d0d; --quiet: #5d5d5d; --button: #0d0d0d; --on-button: #ffffff; --hover: #333333;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #212121; --panel: #2f2f2f; --raised: #424242; --line: #ffffff1f;
+    --text: #ececec; --quiet: #b4b4b4; --button: #ffffff; --on-button: #0d0d0d; --hover: #d9d9d9;
+  }
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; }
-.wrap { max-width: 68rem; margin: 0 auto; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
-a { color: var(--lock); text-underline-offset: .18em; }
-:focus-visible { outline: 3px solid var(--lock); outline-offset: 3px; border-radius: 3px; }
-h1, h2, h3 { line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2.1rem, 4.7vw, 3.35rem); font-weight: 700; }
-h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 700; }
-h3 { font-size: 1.0625rem; font-weight: 700; letter-spacing: 0; line-height: 1.4; }
-p { margin: 0; max-width: 62ch; }
+body { margin: 0; background: var(--page); color: var(--text); font: 400 1rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-color: var(--quiet); }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); font-weight: 600; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
+h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+.quiet { color: var(--quiet); }
+.small { font-size: .875rem; }
 
-.top { display: flex; justify-content: space-between; align-items: baseline; padding-block: 1.5rem; }
-.name { font-weight: 700; font-size: 1.2rem; letter-spacing: -.01em; }
-.top nav { display: flex; gap: 1.5rem; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 1rem clamp(1rem, 3vw, 1.75rem); }
+header span { font-weight: 600; font-size: 1.0625rem; }
+header a { text-decoration: none; padding: .45rem .9rem; border-radius: 99px; }
+header a:hover { background: var(--panel); }
 
-.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem); }
-.lede { margin-top: 1.4rem; font-size: 1.1875rem; color: var(--soft); max-width: 46ch; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.6rem; margin-top: 2rem; }
-.button { background: var(--lock); color: #fff; font-weight: 600; text-decoration: none; padding: .7rem 1.25rem; border-radius: 6px; }
-.button:hover { background: #08543e; }
+main { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+.hero { text-align: center; padding-top: clamp(3rem, 9vh, 6rem); }
+.lede { margin: 1.25rem auto 0; max-width: 34rem; font-size: 1.125rem; color: var(--quiet); text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin: 2rem 0 .9rem; }
+.pill { display: inline-block; font: inherit; font-weight: 500; text-decoration: none; padding: .7rem 1.35rem; border-radius: 99px; border: 1px solid var(--line); }
+.pill:hover { background: var(--panel); }
+.pill.main { background: var(--button); color: var(--on-button); border-color: transparent; }
+.pill.main:hover { background: var(--hover); }
 
-.demo { border: 1.5px solid var(--ink); border-radius: 10px; padding: 1.25rem; }
+.panel { background: var(--panel); border-radius: 28px; }
+.demo { max-width: 28rem; margin: clamp(2.5rem, 7vh, 4rem) auto 0; padding: 1.4rem 1rem 1.25rem; text-align: left; }
 .demo fieldset { border: 0; margin: 0; padding: 0; }
-.demo legend { font-weight: 700; padding: 0; margin-bottom: .6rem; }
-.device { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule); min-height: 3.1rem; }
-.device label { flex: 1; display: flex; align-items: center; gap: .7rem; padding-block: .7rem; cursor: pointer; }
-.device input, .switch input { accent-color: var(--lock); width: 1.1rem; height: 1.1rem; margin: 0; flex: none; }
-.device.gone label { color: var(--soft); text-decoration: line-through; cursor: default; }
-.plain { font: inherit; font-size: .9375rem; color: var(--lock); background: none; border: 0; padding: .35rem 0; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
-.switch { display: flex; align-items: center; gap: .7rem; border-top: 1.5px solid var(--ink); padding-top: 1rem; font-weight: 600; cursor: pointer; }
-.said { min-height: 3.2em; margin-top: .7rem; color: var(--soft); font-size: .9688rem; }
+.demo legend { padding: 0 .75rem .6rem; font-weight: 600; }
+.device { display: flex; align-items: center; border-radius: 14px; }
+.device:has(:checked) { background: var(--raised); }
+.device label { flex: 1; padding: .65rem .75rem; cursor: pointer; }
+.device input { position: absolute; opacity: 0; }
+.device:has(input:focus-visible) { outline: 2px solid var(--text); }
+.device label::after { content: ""; float: right; }
+.device:has(:checked) label::after { content: "In use"; color: var(--quiet); font-size: .875rem; }
+.device.gone label { color: var(--quiet); text-decoration: line-through; cursor: default; }
+.link { font: inherit; font-size: .875rem; color: var(--quiet); background: none; border: 0; padding: .5rem .75rem; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.switch { display: flex; justify-content: space-between; align-items: center; margin: .6rem .75rem 0; padding-top: .9rem; border-top: 1px solid var(--line); cursor: pointer; }
+.switch input { appearance: none; width: 2.5rem; height: 1.5rem; margin: 0; border-radius: 99px; background: var(--quiet); position: relative; cursor: pointer; transition: background .15s; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: var(--page); transition: transform .15s; }
+.switch input:checked { background: var(--button); }
+.switch input:checked::after { transform: translateX(1rem); }
+#said { min-height: 3.3em; padding: .7rem .75rem 0; }
 
-.signal { background: var(--meter); }
-.signal canvas { display: block; width: 100%; height: clamp(8rem, 17vw, 12rem); }
-.signal p { padding-bottom: 1.1rem; font-weight: 600; color: var(--lock); }
-.signal.call p { color: var(--muffled); }
+section { padding-top: clamp(4rem, 10vh, 6rem); }
+section > h2 { margin-bottom: 1.25rem; }
+section > p + p { margin-top: 1rem; }
+ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+li { position: relative; counter-increment: step; padding-left: 2.75rem; }
+li + li { margin-top: 1.1rem; }
+li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: var(--panel); font-size: .875rem; font-weight: 500; line-height: 1.65rem; text-align: center; }
+.shot { display: block; width: 420px; max-width: 100%; height: auto; margin: 2rem auto 0; border: 1px solid var(--line); border-radius: 18px; }
+.command { display: flex; align-items: center; border-radius: 18px; margin-top: .6rem; }
+.command + p { margin-top: 1.25rem; }
+pre { flex: 1; min-width: 0; margin: 0; padding: .9rem 1.2rem; overflow-x: auto; }
+code { font: .875rem/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.command .link { flex: none; padding-right: 1.2rem; }
 
-section { padding-block: clamp(3rem, 7vw, 5rem) 0; }
-.split { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem clamp(2rem, 6vw, 5rem); }
-.stack > * + * { margin-top: 1rem; }
-.stack > h3:not(:first-child) { margin-top: 1.9rem; }
-.stack h3 + p { margin-top: .3rem; }
-ol { margin: 0; padding-left: 1.3rem; }
-ol li + li { margin-top: 1.5rem; }
-ol li::marker { font-weight: 700; color: var(--lock); }
-.command { display: flex; align-items: flex-start; margin-top: .6rem; background: var(--meter); border-radius: 6px; }
-pre { flex: 1; min-width: 0; margin: 0; padding: .9rem 1rem; overflow-x: auto; font: .9rem/1.65 var(--code); }
-code { font: .92em var(--code); }
-.command button { flex: none; margin: .55rem .6rem .55rem 0; font: 600 .875rem "Avenir Next", Avenir, system-ui, sans-serif; color: var(--lock); background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: .25rem .6rem; cursor: pointer; }
+.scroll { overflow-x: auto; margin-top: 1.5rem; }
+table { border-collapse: collapse; width: 100%; min-width: 32rem; }
+th, td { text-align: left; vertical-align: top; font-weight: 400; padding: .8rem 1rem .8rem 0; border-bottom: 1px solid var(--line); }
+thead th { font-weight: 600; }
+tbody th { color: var(--quiet); width: 38%; }
+section > .small { margin-top: 1rem; }
 
-.shot { display: block; max-width: 100%; height: auto; margin-top: 1rem; border: 1px solid var(--rule); border-radius: 10px; }
-.scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; min-width: 34rem; }
-th, td { text-align: left; vertical-align: top; padding: .75rem 1.25rem .75rem 0; border-bottom: 1px solid var(--rule); }
-thead th, thead td { border-bottom: 1.5px solid var(--ink); }
-tbody th { font-weight: 600; width: 34%; }
-.note { font-size: .9375rem; color: var(--soft); }
-footer { margin-top: clamp(3.5rem, 8vw, 6rem); background: var(--meter); }
-footer .wrap { padding-block: 2rem; }
-footer p + p { margin-top: .5rem; }
+details { border-bottom: 1px solid var(--line); }
+summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; font-weight: 500; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--quiet); font-size: 1.25rem; line-height: 1.3; }
+details[open] summary::after { content: "–"; }
+details p { padding: 0 2rem 1.2rem 0; color: var(--quiet); }
 
-@media (max-width: 52rem) {
-  .hero, .split { grid-template-columns: minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+footer { max-width: 44rem; margin: clamp(4rem, 10vh, 6rem) auto 0; padding: 0 1.25rem 2.5rem; text-align: center; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .switch input, .switch input::after { transition: none; } }
 </style>
 </head>
 <body>
-<header class="wrap top">
-  <span class="name">audio-lock</span>
-  <nav aria-label="Main"><a href="#install">Install</a> <a href="https://github.com/smithshelke/audio-lock">GitHub</a></nav>
-</header>
+<header><span>audio-lock</span> <a href="https://github.com/smithshelke/audio-lock">GitHub</a></header>
 
 <main>
-  <div class="wrap hero">
-    <div>
-      <h1>An open source SoundSource alternative that locks your Mac’s mic and speaker</h1>
-      <p class="lede">Connect Bluetooth headphones and macOS can make them your mic too. Then everything you hear turns muffled. audio-lock puts your Mac back on the devices you chose.</p>
-      <div class="actions"><a class="button" href="https://github.com/smithshelke/audio-lock/releases/latest/download/Audio-Lock.dmg">Download for Mac</a> <a href="#install">How to install it</a></div>
-      <p class="note" style="margin-top: 1rem">Free. For macOS 12 or later.</p>
-    </div>
-    <form class="demo" aria-label="Demo of audio-lock">
+  <div class="hero">
+    <h1>Keep your Mac on the right mic and speaker</h1>
+    <p class="lede">A free, open source SoundSource alternative. It stops your Mac from switching devices, and keeps Bluetooth headphones from sounding muffled.</p>
+    <div class="actions"><a class="pill main" href="https://github.com/smithshelke/audio-lock/releases/latest/download/Audio-Lock.dmg">Download for Mac</a> <a class="pill" href="#install">How to install</a></div>
+    <p class="quiet small">For macOS 12 or later</p>
+
+    <form class="demo panel" aria-label="Demo of audio-lock">
       <fieldset>
-        <legend>Try it: change this Mac’s mic</legend>
-        <div class="device"><label><input type="radio" name="mic" value="usb" checked> USB microphone</label> <button class="plain" type="button" id="plug">Unplug</button></div>
-        <div class="device"><label><input type="radio" name="mic" value="mac"> MacBook microphone</label></div>
-        <div class="device"><label><input type="radio" name="mic" value="bt"> Bluetooth headphones</label></div>
+        <legend>Try changing the mic</legend>
+        <div class="device"><label><input type="radio" name="mic" value="usb" checked>USB microphone</label></div>
+        <div class="device"><label><input type="radio" name="mic" value="mac">MacBook microphone</label></div>
+        <div class="device"><label><input type="radio" name="mic" value="bt">Bluetooth headphones</label></div>
       </fieldset>
-      <label class="switch"><input type="checkbox" id="lock" checked> Lock to the USB microphone</label>
-      <p class="said" id="said" role="status">Pick the Bluetooth headphones and see what happens.</p>
+      <label class="switch">Lock to the USB microphone <input type="checkbox" role="switch" id="lock" checked></label>
+      <p class="quiet small" id="said" role="status">Pick the Bluetooth headphones and see what happens.</p>
     </form>
   </div>
 
-  <div class="signal" id="signal">
-    <canvas id="wave" aria-hidden="true"></canvas>
-    <p class="wrap" id="rate">What you hear: full quality, 48,000 Hz</p>
-  </div>
-
-  <section class="wrap split">
-    <h2>What it does</h2>
-    <div class="stack">
-      <h3>Locks your mic</h3>
-      <p>Your Mac uses the mic you name whenever it’s connected. If something switches it, audio-lock switches it back.</p>
-      <h3>Locks your speaker</h3>
-      <p>The same, for sound output. Lock one, the other, or both.</p>
-      <h3>Keeps Bluetooth out of call mode</h3>
-      <p>Bluetooth sound drops in quality while its own mic is in use. On the speaker we tested, it fell from 48,000 Hz to 16,000 Hz. If your chosen mic is unplugged, or you haven’t chosen one, audio-lock moves your Mac off any Bluetooth mic and back to the last other mic you used, or the built-in one.</p>
-      <h3>Stays out of the way</h3>
-      <p>It’s one short Swift file. It never listens to your mic and never goes online. It waits for macOS to report a change, then acts.</p>
-    </div>
+  <section>
+    <h2>Why your Mac sounds muffled</h2>
+    <p>Connect Bluetooth headphones and macOS can make them your mic too. When an app uses that mic, Bluetooth drops to a call mode with much lower sound quality. On the speaker we tested, it fell from 48,000 Hz to 16,000 Hz.</p>
+    <p>audio-lock moves your Mac back to the mic you chose. If that one is unplugged, it uses another mic that isn’t Bluetooth. You can lock your speaker the same way.</p>
+    <p>It never listens to your mic and never goes online.</p>
   </section>
 
-  <section class="wrap split" id="install">
-    <h2>Install it</h2>
-    <div>
-      <ol>
-        <li><a href="https://github.com/smithshelke/audio-lock/releases/latest/download/Audio-Lock.dmg">Download Audio Lock</a> and open the file.</li>
-        <li>Drag Audio Lock into the Applications folder.</li>
-        <li>Open Audio Lock. The first time, macOS says it can’t check the app, because it isn’t registered with Apple yet. Click Done, open System Settings, then Privacy &amp; Security, scroll down and click Open Anyway.</li>
-        <li>Choose your microphone and speaker. That’s it: you can close the window, and it keeps working after you restart.
-          <img class="shot" src="window.png" width="400" height="214" alt="The Audio Lock window: an on switch, a Microphone menu and a Speaker menu."></li>
-      </ol>
-    </div>
+  <section id="install">
+    <h2>Install the app</h2>
+    <ol>
+      <li><a href="https://github.com/smithshelke/audio-lock/releases/latest/download/Audio-Lock.dmg">Download Audio Lock</a> and open the file.</li>
+      <li>Drag Audio Lock into the Applications folder.</li>
+      <li>Open it. The first time, macOS says it can’t check the app, because it isn’t registered with Apple yet. Click Done, open System Settings, then Privacy &amp; Security, scroll down and click Open Anyway.</li>
+      <li>Choose your microphone and speaker. You can close the window: it keeps working, even after a restart.</li>
+    </ol>
+    <picture><source srcset="window-dark.png" media="(prefers-color-scheme: dark)"><img class="shot" src="window.png" width="840" height="466" loading="lazy" alt="The Audio Lock window: an on switch, a Microphone menu and a Speaker menu."></picture>
   </section>
 
-  <section class="wrap split" id="terminal">
-    <h2>Or use the Terminal</h2>
-    <div class="stack">
-      <p>Install it with <a href="https://brew.sh">Homebrew</a>. There’s no macOS warning this way, because your Mac builds the app itself.</p>
-      <div class="command"><pre><code>brew install smithshelke/tap/audio-lock</code></pre></div>
-      <p>See the names of your mics and speakers.</p>
-      <div class="command"><pre><code>audio-lock status</code></pre></div>
-      <p>Lock the ones you want. Part of a name is enough.</p>
-      <div class="command"><pre><code>audio-lock on --mic "MacBook" --speaker "AirPods"</code></pre></div>
-      <p>Turn it off.</p>
-      <div class="command"><pre><code>audio-lock off</code></pre></div>
-    </div>
+  <section id="terminal">
+    <h2>Or use Homebrew</h2>
+    <p>Your Mac builds it for you, so there’s no macOS warning.</p>
+    <div class="command panel"><pre><code>brew install smithshelke/tap/audio-lock</code></pre></div>
+    <p>See the names of your devices, then lock the ones you want. Part of a name is enough.</p>
+    <div class="command panel"><pre><code>audio-lock status</code></pre></div>
+    <div class="command panel"><pre><code>audio-lock on --mic "MacBook" --speaker "AirPods"</code></pre></div>
+    <p>Turn it off.</p>
+    <div class="command panel"><pre><code>audio-lock off</code></pre></div>
   </section>
 
-  <section class="wrap stack" id="soundsource">
+  <section id="soundsource">
     <h2>audio-lock and SoundSource compared</h2>
     <p>SoundSource, by Rogue Amoeba, is a full audio control app. audio-lock does one part of that job, for free. If you want volume for each app or an equalizer, SoundSource is the better choice.</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Comparison of audio-lock and SoundSource">
@@ -187,105 +178,51 @@ footer p + p { margin-top: .5rem; }
       </tbody>
     </table>
     </div>
-    <p class="note">SoundSource details are from <a href="https://rogueamoeba.com/soundsource/">Rogue Amoeba’s site</a>, December 2026.</p>
+    <p class="quiet small">SoundSource details are from <a href="https://rogueamoeba.com/soundsource/">Rogue Amoeba’s site</a>, December 2026.</p>
   </section>
 
-  <section class="wrap split">
+  <section>
     <h2>Questions</h2>
-    <div class="stack">
-      <h3>Why do my AirPods or Bluetooth headphones sound muffled on my Mac?</h3>
-      <p>An app is using their mic. Bluetooth then switches to a call mode with much lower sound quality. Using a different mic brings the full quality back.</p>
-      <h3>It’s on, but the sound is still muffled. What now?</h3>
-      <p>An app that already has the Bluetooth mic open can keep it. End the call and start it again, or change the mic in that app’s own settings. Audio Lock’s window tells you if your headphones are still in call mode.</p>
-      <h3>Can I still use my Bluetooth mic?</h3>
-      <p>Yes. Choose it as your microphone, or turn audio-lock off.</p>
-      <h3>How do I remove it?</h3>
-      <p>Turn it off in the window, then drag Audio Lock from Applications to the Trash.</p>
-      <h3>Which Macs does it work on?</h3>
-      <p>It builds for Apple silicon and Intel Macs with macOS 12 or later. So far it has been run on macOS 27 with Apple silicon. If it fails on yours, <a href="https://github.com/smithshelke/audio-lock/issues">open an issue</a>.</p>
-    </div>
+    <details><summary>Why do my AirPods sound muffled on my Mac?</summary><p>An app is using their mic, which puts Bluetooth into a low-quality call mode. Using a different mic brings the full quality back.</p></details>
+    <details><summary>It’s on, but the sound is still muffled. What now?</summary><p>An app that already has the Bluetooth mic open can keep it. End the call and start it again, or change the mic in that app’s own settings. Audio Lock’s window tells you if your headphones are still in call mode.</p></details>
+    <details><summary>Can I still use my Bluetooth mic?</summary><p>Yes. Choose it as your microphone, or turn audio-lock off.</p></details>
+    <details><summary>How do I remove it?</summary><p>Turn it off in the window, then drag Audio Lock from Applications to the Trash. With Homebrew, run audio-lock off, then brew uninstall audio-lock.</p></details>
+    <details><summary>Which Macs does it work on?</summary><p>It builds for Apple silicon and Intel Macs with macOS 12 or later. So far it has been run on macOS 27 with Apple silicon. If it fails on yours, <a href="https://github.com/smithshelke/audio-lock/issues">open an issue</a>.</p></details>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p>audio-lock is free under the MIT licence. <a href="https://github.com/smithshelke/audio-lock">See it on GitHub</a>.</p>
-    <p class="note">SoundSource is a product of Rogue Amoeba Software, Inc. audio-lock is a separate project and isn’t connected with them.</p>
-  </div>
+<footer class="quiet small">
+  <p>Free under the MIT licence. SoundSource is a product of Rogue Amoeba Software, Inc. audio-lock isn’t connected with them.</p>
 </footer>
 
 <script>
 const $ = id => document.getElementById(id), radio = v => document.querySelector(`[name=mic][value=${v}]`);
 const names = { usb: "USB microphone", mac: "MacBook microphone", bt: "Bluetooth headphones" };
-const still = matchMedia("(prefers-reduced-motion: reduce)");
-let mic = "usb", other = "mac", plugged = true, timer, blend = 0, goal = 0, frame;
-
-// Full quality is a detailed curve. Call mode keeps fewer samples of the same curve, and less of the detail.
-const sound = x => Math.sin(x * 9) * .42 + Math.sin(x * 23 + 1) * .24 + Math.sin(x * 61 + 2) * .17 + Math.sin(x * 127) * .1;
-const dull = x => Math.sin(x * 9) * .42 + Math.sin(x * 23 + 1) * .12;
-const swell = x => .45 + .55 * Math.abs(Math.sin(x * 1.7 + .6));
-
-function draw() {
-  const c = $("wave"), g = c.getContext("2d"), d = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
-  c.width = w * d; c.height = h * d; g.scale(d, d);
-  const step = 26, scale = 210;
-  g.beginPath();
-  for (let x = 0; x <= w; x++) {
-    const t = x / scale, held = Math.floor(x / step) * step / scale;
-    const y = (sound(t) * swell(t)) * (1 - blend) + (dull(held) * swell(held) * .8) * blend;
-    g.lineTo(x, h / 2 + y * h * .47);
-  }
-  g.lineWidth = 2.5; g.lineJoin = "round";
-  g.strokeStyle = goal ? "#8a2f5c" : "#0b6b4f";
-  g.stroke();
-}
-function settle() {
-  cancelAnimationFrame(frame);
-  if (still.matches) blend = goal;
-  else if (Math.abs(goal - blend) > .01) { blend += (goal - blend) * .2; frame = requestAnimationFrame(settle); }
-  else blend = goal;
-  draw();
-}
-function set(v, text) {
-  mic = v; radio(v).checked = true; goal = v === "bt" ? 1 : 0;
-  if (v !== "bt" && v !== "usb") other = v;
-  $("signal").classList.toggle("call", !!goal);
-  $("rate").textContent = goal ? "What you hear: call mode, 16,000 Hz, muffled" : "What you hear: full quality, 48,000 Hz";
-  if (text) $("said").textContent = text;
-  settle();
-}
-function enforce() {
+let timer;
+function changed(v) {
   clearTimeout(timer);
-  if (!$("lock").checked) return;
-  const want = plugged ? "usb" : mic === "bt" ? other : mic;
-  if (want !== mic) timer = setTimeout(() => set(want, `audio-lock switched back to the ${names[want]}.`), 900);
+  $("said").textContent = v === "bt" ? "Your headphones are now the mic too, so everything sounds muffled." : `Your Mac now uses the ${names[v]}.`;
+  if ($("lock").checked && v !== "usb") timer = setTimeout(() => {
+    radio("usb").checked = true;
+    $("said").textContent = "audio-lock switched back to the USB microphone. Full sound quality again.";
+  }, 1100);
 }
-document.querySelectorAll("[name=mic]").forEach(r => r.addEventListener("change", () => {
-  set(r.value, r.value === "bt" ? "The Bluetooth headphones are now the mic, so they drop to call mode." : `The mic is now the ${names[r.value]}.`);
-  enforce();
-}));
+document.querySelectorAll("[name=mic]").forEach(r => r.addEventListener("change", () => changed(r.value)));
 $("lock").addEventListener("change", e => {
-  $("said").textContent = e.target.checked ? "audio-lock is on." : "audio-lock is off. Now pick the Bluetooth headphones.";
-  enforce();
-});
-$("plug").addEventListener("click", e => {
-  plugged = !plugged; e.target.textContent = plugged ? "Unplug" : "Plug in";
-  radio("usb").disabled = !plugged; radio("usb").closest(".device").classList.toggle("gone", !plugged);
-  if (!plugged && mic === "usb") set("bt", "The USB microphone is gone, and macOS picked the Bluetooth headphones.");
-  else $("said").textContent = plugged ? "The USB microphone is back." : "The USB microphone is gone.";
-  enforce();
+  const v = document.querySelector("[name=mic]:checked").value;
+  if (e.target.checked && v !== "usb") changed(v);
+  else { clearTimeout(timer); $("said").textContent = e.target.checked ? "audio-lock is on." : "audio-lock is off. Now pick the Bluetooth headphones."; }
 });
 document.querySelectorAll(".command").forEach(box => {
-  const b = Object.assign(document.createElement("button"), { type: "button", textContent: "Copy" });
+  const b = Object.assign(document.createElement("button"), { type: "button", className: "link", textContent: "Copy" });
   b.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(box.querySelector("code").textContent); b.textContent = "Copied"; }
-    catch { b.textContent = "Select and copy"; }
+    catch { b.textContent = "Select it to copy"; }
     setTimeout(() => b.textContent = "Copy", 1600);
   });
   box.append(b);
 });
-addEventListener("resize", draw);
-document.querySelector(".demo").reset(); draw();
+document.querySelector(".demo").reset();
 </script>
 </body>
 </html>

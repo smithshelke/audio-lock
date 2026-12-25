@@ -246,7 +246,7 @@ final class Settings: ObservableObject {
 
     func refresh() {
         on = isOn()
-        choice = savedChoice()
+        if on { choice = savedChoice() }  // while off, keep showing the last choice
         mics = names(.mic, choice.mic)
         speakers = names(.speaker, choice.speaker)
         muffled = muffledSpeaker()
@@ -265,7 +265,7 @@ final class Settings: ObservableObject {
     }
 
     func set(on wanted: Bool) {
-        if wanted { apply(Choice([])) } else { turnOff(); refresh() }
+        if wanted { apply(choice) } else { turnOff(); refresh() }
     }
 }
 
@@ -274,24 +274,27 @@ struct SettingsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Toggle(isOn: Binding(get: { settings.on }, set: { settings.set(on: $0) })) {
-                Text(settings.on ? "Audio Lock is on" : "Audio Lock is off").font(.title3.weight(.semibold))
-                    .frame(maxWidth: .infinity, alignment: .leading)
+            HStack {
+                Text(settings.on ? "Audio Lock is on" : "Audio Lock is off").font(.title2.weight(.semibold))
+                Spacer()
+                Toggle("Audio Lock", isOn: Binding(get: { settings.on }, set: { settings.set(on: $0) }))
+                    .toggleStyle(.switch).labelsHidden()
             }
-            .toggleStyle(.switch)
-            VStack(alignment: .leading, spacing: 10) {
-                picker("Microphone", settings.mics, free: "Any, except Bluetooth", \.mic)
-                picker("Speaker", settings.speakers, free: "Any", \.speaker)
+            VStack(spacing: 0) {
+                row("Microphone", settings.mics, free: "Any, except Bluetooth", \.mic)
+                Divider().padding(.horizontal, 16)
+                row("Speaker", settings.speakers, free: "Any", \.speaker)
             }
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.primary.opacity(0.05)))
             if let name = settings.muffled {
                 note("\(name) sounds muffled because an app is using its mic. End the call and start it again.")
             }
             note(settings.on
-                ? "If anything changes these, your Mac switches back. You can close this window. It stays on, and starts when you log in."
+                ? "Your Mac stays on these, even after a restart. You can close this window."
                 : "Choose a microphone or speaker, and your Mac will stay on it.")
         }
         .padding(24)
-        .frame(width: 400)
+        .frame(width: 420)
         .fixedSize()
         .alert("Audio Lock couldn’t turn on", isPresented: Binding(
             get: { settings.problem != nil }, set: { if !$0 { settings.problem = nil } })) {
@@ -303,9 +306,10 @@ struct SettingsView: View {
         Text(text).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
     }
 
-    func picker(_ title: String, _ names: [String], free: String, _ path: WritableKeyPath<Choice, String?>) -> some View {
+    func row(_ title: String, _ names: [String], free: String, _ path: WritableKeyPath<Choice, String?>) -> some View {
         HStack {
-            Text(title).frame(width: 90, alignment: .leading)
+            Text(title)
+            Spacer()
             Picker(title, selection: Binding(
                 get: { settings.choice[keyPath: path] ?? "" },
                 set: { name in
@@ -318,7 +322,10 @@ struct SettingsView: View {
                 ForEach(names, id: \.self) { Text($0).tag($0) }
             }
             .labelsHidden()
+            .frame(maxWidth: 250, alignment: .trailing)
         }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 11)
     }
 }
 
