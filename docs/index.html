@@ -19,7 +19,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Audio Lock","operatingSystem":"macOS 12 or later","applicationCategory":"UtilitiesApplication","description":"A free, open source SoundSource alternative for keeping a Mac on the microphone and speaker you choose.","url":"https://smithshelke.github.io/audio-lock/","downloadUrl":"https://github.com/smithshelke/audio-lock/releases/latest/download/Audio-Lock.dmg","license":"https://opensource.org/license/mit","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
+<link rel="preload" href="goldman.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face { font-family: Goldman; src: url(goldman.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 :root {
   color-scheme: light dark;
   --page: #ffffff; --panel: #f4f4f4; --raised: #ffffff; --line: #0000001a;
@@ -37,8 +39,9 @@ body { margin: 0; background: var(--page); color: var(--text); font: 400 1rem/1.
 a { color: inherit; text-underline-offset: .2em; text-decoration-color: var(--quiet); }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 h1, h2, h3, p { margin: 0; }
-h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); font-weight: 600; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
-h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
+h1, h2 { font-family: Goldman, -apple-system, system-ui, sans-serif; font-weight: 700; font-style: italic; text-transform: uppercase; text-wrap: balance; }
+h1 { font-size: clamp(1.75rem, 5.6vw, 3rem); line-height: 1.12; }
+h2 { font-size: clamp(1.15rem, 2.6vw, 1.4rem); line-height: 1.25; }
 .quiet { color: var(--quiet); }
 .small { font-size: .875rem; }
 
