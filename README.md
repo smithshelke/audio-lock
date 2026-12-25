@@ -1,0 +1,72 @@
+# audio-lock: an open source SoundSource alternative for Mac
+
+A free, open source alternative to SoundSource for one job: keeping your Mac on the microphone and speaker you choose,
+even when macOS tries to switch.
+
+It also fixes muffled sound on AirPods and other Bluetooth headphones and speakers. When macOS uses their mic,
+Bluetooth drops to a low-quality call mode. audio-lock moves your Mac back to another mic.
+
+**[See the website and try the demo](https://smithshelke.github.io/audio-lock/)**
+
+![audio-lock keeps your Mac on the mic and speaker you choose](docs/preview.png)
+
+## Install
+
+You need macOS 12 or later, and Xcode or Apple's command line tools (`xcode-select --install`).
+
+```bash
+git clone https://github.com/smithshelke/audio-lock.git
+cd audio-lock
+swiftc -O audio-lock.swift -o audio-lock
+./audio-lock status
+```
+
+## Use
+
+```
+./audio-lock status                                 show devices, and what is locked
+./audio-lock on [--mic <name>] [--speaker <name>]   start now, and at every login
+./audio-lock off                                    stop, and no longer start at login
+./audio-lock use [--mic <name>] [--speaker <name>]  switch once, now
+```
+
+For example, to use the built-in mic and AirPods for sound:
+
+```bash
+./audio-lock on --mic "MacBook" --speaker "AirPods"
+```
+
+Part of a name is enough, in upper or lower case. Each `on` replaces the settings from the last one, so give the mic
+and the speaker together to lock both.
+
+- **Locked mic or speaker:** used whenever it is connected. When it comes back, so does the lock.
+- **Mic not locked, or not connected:** if macOS picks a Bluetooth mic, audio-lock goes back to the last other mic you
+  used, then the built-in one. Any other mic is left alone.
+- **Speaker not locked, or not connected:** macOS decides.
+
+It works with any device. Bluetooth ones are recognised by how they connect, not by name. It never listens to your mic
+and never goes online.
+
+## Compared with SoundSource
+
+[SoundSource](https://rogueamoeba.com/soundsource/), by Rogue Amoeba, is a full audio control app with volume and output
+for each app, an equalizer and effects. audio-lock has none of those. It covers keeping your chosen mic and speaker, for
+free, from the Terminal.
+
+## Good to know
+
+- An app that already has a device open, or is set to use one by name, can keep it until you restart the call or change
+  the device in that app.
+- If two devices have the same name, audio-lock can't tell them apart.
+- If you move this folder, run `on` again.
+- It builds for Apple silicon and Intel. So far it has been run on macOS 27 with Apple silicon.
+- Log: `~/Library/Logs/audio-lock.log`
+
+## Remove it
+
+Run `./audio-lock off`, then delete this folder and the log.
+
+## Licence
+
+[MIT](LICENSE). SoundSource is a product of Rogue Amoeba Software, Inc. audio-lock is a separate project and isn't
+connected with them.
